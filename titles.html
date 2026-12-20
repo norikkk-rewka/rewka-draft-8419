@@ -1,0 +1,508 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Все тайтлы (13) — REWKA | РЭВКА</title>
+  <link rel="preconnect" href="https://googleapis.com">
+  <link rel="preconnect" href="https://gstatic.com" crossorigin>
+  <link href="https://googleapis.com" rel="stylesheet">
+  <style>
+    :root {
+      --bg-dark: #090607;
+      --bg-card: #140b0e;
+      --crimson: #9e162e;
+      --crimson-bright: #d91e3e;
+      --text-main: #f3ecee;
+      --text-muted: #a8999e;
+      --border-color: rgba(158, 22, 46, 0.35);
+    }
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+    body {
+      background-color: var(--bg-dark);
+      background-image: radial-gradient(circle at 80% 15%, rgba(74, 13, 25, 0.35) 0%, transparent 50%);
+      color: var(--text-main);
+      font-family: 'Montserrat', sans-serif;
+      line-height: 1.6;
+    }
+    a { color: inherit; text-decoration: none; }
+    .container { max-width: 1180px; margin: 0 auto; padding: 0 20px; }
+
+    header {
+      position: fixed; top: 0; width: 100%; z-index: 100;
+      background: rgba(9, 6, 7, 0.92); backdrop-filter: blur(10px);
+      border-bottom: 1px solid var(--border-color);
+    }
+    .nav-inner { display: flex; justify-content: space-between; align-items: center; height: 66px; }
+    .logo { font-weight: 800; font-size: 1.1rem; text-transform: uppercase; }
+    .logo span { color: var(--crimson-bright); }
+    .btn-back {
+      border: 1px solid var(--crimson-bright); padding: 8px 16px; border-radius: 6px;
+      font-size: 0.85rem; font-weight: 700; transition: 0.2s;
+    }
+    .btn-back:hover { background: var(--crimson); }
+
+    .page-head { padding: 115px 0 32px; text-align: center; }
+    .page-head h1 { font-size: clamp(2rem, 4vw, 3rem); text-transform: uppercase; margin-bottom: 10px; }
+    .page-head p { color: var(--text-muted); max-width: 640px; margin: 0 auto; }
+
+    /* Панель поиска и фильтров */
+
+
+        .filter-bar {
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      flex-wrap: wrap;
+      gap: 12px;
+      margin: 0 auto 36px;
+    }
+    .filter-btn {
+      background: #140b0e;
+      border: 1px solid var(--border-color);
+      color: var(--text-main);
+      padding: 10px 22px;
+      border-radius: 999px;
+      font-weight: 700;
+      font-size: 0.86rem;
+      cursor: pointer;
+      transition: 0.2s;
+    }
+    .filter-btn.active, .filter-btn:hover {
+      background: var(--crimson);
+      border-color: var(--crimson-bright);
+      box-shadow: 0 4px 14px rgba(217, 30, 62, 0.35);
+    }
+
+
+    /* Сетка 13 карточек */
+    .titles-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(265px, 1fr)); gap: 22px; padding-bottom: 80px; }
+    .title-card {
+      background: var(--bg-card); border: 1px solid var(--border-color); border-radius: 12px;
+      overflow: hidden; display: flex; flex-direction: column; justify-content: space-between; transition: 0.25s;
+    }
+    .title-card:hover { transform: translateY(-5px); border-color: var(--crimson-bright); box-shadow: 0 10px 25px rgba(158, 22, 46, 0.25); }
+    .title-cover { width: 100%; height: 340px; object-fit: cover; background: #1e0c11; display: block; }
+    .title-body { padding: 18px; flex: 1; display: flex; flex-direction: column; justify-content: space-between; }
+    .tag { font-size: 0.75rem; color: var(--crimson-bright); font-weight: 700; margin-bottom: 6px; display: block; text-transform: uppercase; }
+    .title-body h3 { font-size: 1.1rem; margin-bottom: 8px; line-height: 1.35; }
+    .title-body p { font-size: 0.85rem; color: var(--text-muted); margin-bottom: 16px; }
+
+    .card-actions { display: flex; flex-direction: column; gap: 8px; }
+    .btn {
+      display: block; text-align: center; background: var(--crimson); color: #fff;
+      font-weight: 700; font-size: 0.84rem; padding: 10px 14px; border-radius: 6px; transition: 0.2s;
+    }
+    .btn:hover { background: var(--crimson-bright); }
+    .btn-outline { background: transparent; border: 1px solid var(--crimson-bright); }
+    .btn-outline:hover { background: var(--crimson); }
+  </style>
+</head>
+<body>
+
+  <header>
+    <div class="container nav-inner">
+      <a href="index.html" class="logo">REWKA <span>//</span> РЭВКА</a>
+      <a href="index.html" class="btn-back">← На главную</a>
+    </div>
+  </header>
+
+  <div class="container">
+    <div class="page-head">
+      <h1>Каталог тайтлов</h1>
+      <p>Все проекты команды «Рэвка». Открывай страницу тайтла с интерактивами и статьями или переходи сразу к чтению на MangaLib.</p>
+    </div>
+
+    <div class="controls-bar">
+        <div class="filter-bar">
+      <button type="button" class="filter-btn active" onclick="filterTitles('all', this)">Все (14)</button>
+      <button type="button" class="filter-btn" onclick="filterTitles('ongoing', this)">Онгоинг</button>
+      <button type="button" class="filter-btn" onclick="filterTitles('done', this)">Завершённые</button>
+    </div>
+    </div>
+
+    <div class="titles-grid" id="titles-grid">
+          <!-- 1. Тёмный демон -->
+      <div class="title-card" data-status="ongoing">
+        <img class="title-cover" src="images/tougen.jpg" onerror="this.src='images/banner.jpg'" alt="Тёмный демон">
+        <div class="title-body">
+          <div>
+            <span class="tag">Онгоинг // 2020 г.</span>
+            <h3>Тёмный демон (Tougen Anki)</h3>
+            <p>Главный герой Ичиносе Шики узнаёт, что в нём течёт кровь Они, а за ним охотится «Организация Момотаро». История нового поколения тёмных героев.</p>
+          </div>
+          <div class="card-actions">
+            <a href="tougen-anki.html" class="btn">Страница тайтла</a>
+            <a href="https://mangalib.me/ru/manga/36419--tougen-anki?from=catalog&ui=1279610" target="_blank" class="btn btn-outline">Читать на MangaLib</a>
+          </div>
+        </div>
+      </div>
+
+      <!-- 2. Мёртвый Аккаунт -->
+      <div class="title-card" data-status="ongoing">
+        <img class="title-cover" src="images/DeadAccount.jpg" onerror="this.src='images/title5.jpg'" alt="Мёртвый Аккаунт">
+        <div class="title-body">
+          <div>
+            <span class="tag">Онгоинг // 2023 г.</span>
+            <h3>Мёртвый Аккаунт (Dead Account)</h3>
+            <p>С развитием технологий и человечества призраки тоже эволюционировали и теперь перешли в электронный формат. Грядёт современная битва экзорцистов!</p>
+          </div>
+          <div class="card-actions">
+            <a href="#" class="btn">Страница тайтла</a>
+            <a href="https://mangalib.me/ru/manga/154826--dead-account?from=catalog&ui=1279610" target="_blank" class="btn btn-outline">Читать на MangaLib</a>
+          </div>
+        </div>
+      </div>
+
+      <!-- Ватц -->
+      <div class="title-card" data-status="ongoing">
+        <img class="title-cover" src="images/vatz.jpg" onerror="this.src='https://cdnlibs.org'" alt="Ватц (VATZ)">
+        <div class="title-body">
+          <div>
+            <span class="tag">Онгоинг // 2026 г.</span>
+            <h3>Ватц (VATZ)</h3>
+            <p>Ю воспитывали как убийцу, обращаясь с ним словно с рабом. Терпя неудачу и оказавшись на грани смерти, он слышит голос мальчика: «Контракт заключён».</p>
+          </div>
+          <div class="card-actions">
+            <a href="#" class="btn">Страница тайтла</a>
+            <a href="https://mangalib.me/ru/manga/282124--vatz?section=info&ui=1279610" target="_blank" class="btn btn-outline">Читать на MangaLib</a>
+          </div>
+        </div>
+      </div>
+
+      <!-- 3. Меланхоличное убийство -->
+      <div class="title-card" data-status="ongoing">
+        <img class="title-cover" src="images/MelancoKilling.jpg" onerror="this.src='images/title4.jpg'" alt="Меланхоличное убийство">
+        <div class="title-body">
+          <div>
+            <span class="tag">Онгоинг // 2025 г.</span>
+            <h3>Меланхоличное убийство (Melanco Killing)</h3>
+            <p>Мошенник Аманэ Сёго оказывается загнан в капкан таинственным «охотником» и решает пойти ва-банк, выдвинув ему любопытное предложение.</p>
+          </div>
+          <div class="card-actions">
+            <a href="#" class="btn">Страница тайтла</a>
+            <a href="https://mangalib.me/ru/manga/253785--melanco-killing?from=catalog&ui=1279610" target="_blank" class="btn btn-outline">Читать на MangaLib</a>
+          </div>
+        </div>
+      </div>
+
+      <!-- 4. Шумовое кольцо -->
+      <div class="title-card" data-status="ongoing">
+        <img class="title-cover" src="images/NoizuRingu.jpg" onerror="this.src='images/title13.jpg'" alt="Шумовое кольцо">
+        <div class="title-body">
+          <div>
+            <span class="tag">Онгоинг // 2026 г.</span>
+            <h3>Шумовое кольцо (Noizu Ringu)</h3>
+            <p>После Великого землетрясения слепой юноша-гидроакустик Ядориги помогает в навигации глубоководного аппарата — и они находят в глубине «Они».</p>
+          </div>
+          <div class="card-actions">
+            <a href="#" class="btn">Страница тайтла</a>
+            <a href="https://mangalib.me/ru/manga/273754--noizu-ringu?from=catalog&ui=1279610" target="_blank" class="btn btn-outline">Читать на MangaLib</a>
+          </div>
+        </div>
+      </div>
+
+      <!-- 5. Секси бойс -->
+      <div class="title-card" data-status="ongoing">
+        <img class="title-cover" src="images/SexMens.jpg" onerror="this.src='images/title7.jpg'" alt="Секси бойс">
+        <div class="title-body">
+          <div>
+            <span class="tag">Выпуск прекращён // Перевод продолжается</span>
+            <h3>Секси бойс (Sex Mens)</h3>
+            <p>Здесь царит закон джунглей, а сумасшествие и безудержное разрушение правят бал! Сможешь ли ты сохранить здравомыслие в этой смертельной супер-школе?!</p>
+          </div>
+          <div class="card-actions">
+            <a href="#" class="btn">Страница тайтла</a>
+            <a href="https://mangalib.me/ru/manga/165708--sex-mens?from=catalog&ui=1279610" target="_blank" class="btn btn-outline">Читать на MangaLib</a>
+          </div>
+        </div>
+      </div>
+
+
+            <!-- 6. Два кролика-экзорциста -->
+      <div class="title-card" data-status="done">
+        <img class="title-cover" src="images/kroli.jpg" onerror="this.src='images/title1.jpg'" alt="Два кролика-экзорциста">
+        <div class="title-body">
+          <div>
+            <span class="tag">Завершён // 57 глав</span>
+            <h3>Два кролика-экзорциста (Nito no Jorei-shi)</h3>
+            <p>Экзорцисты Гоцудзи и Урука каждый день получают заказы на изгнание злых духов. Куда приведёт путь двух экзорцистов в костюме кролика и кимоно?</p>
+          </div>
+          <div class="card-actions">
+            <a href="#" class="btn">Страница тайтла</a>
+            <a href="https://mangalib.me/ru/manga/216120--nito-no-jorei-shi?from=catalog&ui=1279610" target="_blank" class="btn btn-outline">Читать на MangaLib</a>
+          </div>
+        </div>
+      </div>
+
+      <!-- 7. Тёмный демон: спин-офф -->
+      <div class="title-card" data-status="ongoing">
+        <img class="title-cover" src="images/gaiden.jpg" onerror="this.src='images/title12.jpg'" alt="Тёмный демон: спин-офф. Момокадо и Момока">
+        <div class="title-body">
+          <div>
+            <span class="tag">Онгоинг // Спин-офф</span>
+            <h3>Тёмный демон: спин-офф. Момокадо и Момока</h3>
+            <p>Официальный спин-офф по манге «Тёмный демон», который показывает прошлое бойцов Организации Момотаро — Цукуёми Момоки и Осукэ Момокадо!</p>
+          </div>
+          <div class="card-actions">
+            <a href="#" class="btn">Страница тайтла</a>
+            <a href="https://mangalib.me/ru/manga/250157--tougen-anki-gaidentsuki-to-sakura-no-kyousoukyoku?from=catalog&ui=1279610" target="_blank" class="btn btn-outline">Читать на MangaLib</a>
+          </div>
+        </div>
+      </div>
+
+      <!-- 8. Канока, Охотник на Демонов -->
+      <div class="title-card" data-status="ongoing">
+        <img class="title-cover" src="images/kanoka.jpg" onerror="this.src='images/title3.jpg'" alt="Канока, Охотник на Демонов">
+        <div class="title-body">
+          <div>
+            <span class="tag">Завершён // Перевод продолжается</span>
+            <h3>Канока, Охотник на Демонов</h3>
+            <p>Сотрудник Бюро по Борьбе с Оборотнями Микурубэ Мэгури встречает юного матаги Ойкири Каноку, служащего «Охотником на Демонов».</p>
+          </div>
+          <div class="card-actions">
+            <a href="#" class="btn">Страница тайтла</a>
+            <a href="https://mangalib.me/ru/manga/255225--ayakashikari-no-kanoka?from=catalog&ui=1279610" target="_blank" class="btn btn-outline">Читать на MangaLib</a>
+          </div>
+        </div>
+      </div>
+
+      <!-- 9. Смертные грехи Дарвина -->
+      <div class="title-card" data-status="ongoing">
+        <img class="title-cover" src="images/darwin.jpg" onerror="this.src='images/title9.jpg'" alt="Смертные грехи Дарвина">
+        <div class="title-body">
+          <div>
+            <span class="tag">Онгоинг // 2025 г.</span>
+            <h3>Смертные грехи Дарвина (Darwin's Deadly Sins)</h3>
+            <p>В мире, где демоны повсюду, Харукава Хисаго встречает загадочную девушку Дарвин — и вступает в борьбу за возвращение демонов в ад.</p>
+          </div>
+          <div class="card-actions">
+            <a href="#" class="btn">Страница тайтла</a>
+            <a href="https://mangalib.me/ru/manga/239439--darwins-deadly-sins?from=catalog&ui=1279610" target="_blank" class="btn btn-outline">Читать на MangaLib</a>
+          </div>
+        </div>
+      </div>
+
+      <!-- 10. Отвратительный полицейский -->
+      <div class="title-card" data-status="done">
+        <img class="title-cover" src="images/police.jpg" onerror="this.src='images/title6.jpg'" alt="Отвратительный полицейский">
+        <div class="title-body">
+          <div>
+            <span class="tag">Завершён // 12 глав</span>
+            <h3>Отвратительный полицейский (Gesu no Police)</h3>
+            <p>Хатиодзи Харуто — импульсивный и ребячливый патрульный офицер, который может быть не тем героем, которого вы хотели бы, но тем, кто вам нужен.</p>
+          </div>
+          <div class="card-actions">
+            <a href="#" class="btn">Страница тайтла</a>
+            <a href="https://mangalib.me/ru/manga/132913--gesu-no-police?from=catalog&ui=1279610" target="_blank" class="btn btn-outline">Читать на MangaLib</a>
+          </div>
+        </div>
+      </div>
+
+
+            <!-- 11. Дисциплинарный комитет старшей школы кулачного боя -->
+      <div class="title-card" data-status="done">
+        <img class="title-cover" src="images/school.jpg" onerror="this.src='images/title2.jpg'" alt="Дисциплинарный комитет старшей школы кулачного боя">
+        <div class="title-body">
+          <div>
+            <span class="tag">Завершён // Сингл</span>
+            <h3>Дисциплинарный комитет старшей школы кулачного боя</h3>
+            <p>В школе кулачного боя царит насилие, но дисциплинарный комитет заявляет: «Нет насилию!» У Кёко, члена комитета первогодки, есть большой секрет!</p>
+          </div>
+          <div class="card-actions">
+            <a href="#" class="btn">Страница тайтла</a>
+            <a href="https://mangalib.me/ru/manga/279715--sutegoro-koukou-fuuki-iin?from=catalog&ui=1279610" target="_blank" class="btn btn-outline">Читать на MangaLib</a>
+          </div>
+        </div>
+      </div>
+
+      <!-- 12. Сумеречный клинок -->
+      <div class="title-card" data-status="ongoing">
+        <img class="title-cover" src="images/klinok.png" onerror="this.src='images/title10.jpg'" alt="Сумеречный клинок">
+        <div class="title-body">
+          <div>
+            <span class="tag">Онгоинг // 2026 г.</span>
+            <h3>Сумеречный клинок (Awai no Homura)</h3>
+            <p>Хикари начинает жить вместе со следователем Ёдзином. Их спокойную жизнь нарушают существа из иного мира — начинается экшн на грани обыденности и таинственности!</p>
+          </div>
+          <div class="card-actions">
+            <a href="#" class="btn">Страница тайтла</a>
+            <a href="https://mangalib.me/ru/manga/266123--awai-no-homura?from=catalog&ui=1279610" target="_blank" class="btn btn-outline">Читать на MangaLib</a>
+          </div>
+        </div>
+      </div>
+
+      <!-- 13. Серый экзорцист -->
+      <div class="title-card" data-status="done">
+        <img class="title-cover" src="images/gray.jpg" onerror="this.src='images/title8.jpg'" alt="Серый экзорцист">
+        <div class="title-body">
+          <div>
+            <span class="tag">Завершён // 46 глав</span>
+            <h3>Серый экзорцист (Haiiro no Onmyouji)</h3>
+            <p>Сабатора работает онмёдзи, чтобы отомстить за родителей, а его единственное утешение — добрая курагари Кюэ. Но однажды нападение меняет их обоих.</p>
+          </div>
+          <div class="card-actions">
+            <a href="#" class="btn">Страница тайтла</a>
+            <a href="https://mangalib.me/ru/manga/186143--haiiro-no-onmyouji?from=catalog&ui=1279610" target="_blank" class="btn btn-outline">Читать на MangaLib</a>
+          </div>
+        </div>
+      </div>
+
+
+         <style>
+    :root {
+      --bg-dark: #090607;
+      --bg-card: #140b0e;
+      --crimson: #9e162e;
+      --crimson-bright: #d91e3e;
+      --text-main: #f3ecee;
+      --text-muted: #a8999e;
+      --border-color: rgba(158, 22, 46, 0.35);
+    }
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+    body {
+      background-color: var(--bg-dark);
+      background-image: radial-gradient(circle at 80% 15%, rgba(74, 13, 25, 0.35) 0%, transparent 50%);
+      color: var(--text-main);
+      font-family: 'Montserrat', sans-serif;
+      line-height: 1.6;
+    }
+    a { color: inherit; text-decoration: none; }
+    .container { max-width: 1180px; margin: 0 auto; padding: 0 20px; }
+
+    header {
+      position: fixed; top: 0; width: 100%; z-index: 100;
+      background: rgba(9, 6, 7, 0.92); backdrop-filter: blur(10px);
+      border-bottom: 1px solid var(--border-color);
+    }
+    .nav-inner { display: flex; justify-content: space-between; align-items: center; height: 66px; }
+    .logo { font-weight: 800; font-size: 1.1rem; text-transform: uppercase; }
+    .logo span { color: var(--crimson-bright); }
+    .btn-back {
+      border: 1px solid var(--crimson-bright); padding: 8px 16px; border-radius: 6px;
+      font-size: 0.85rem; font-weight: 700; transition: 0.2s;
+    }
+    .btn-back:hover { background: var(--crimson); }
+
+    .page-head { padding: 115px 0 32px; text-align: center; }
+    .page-head h1 { font-size: clamp(2rem, 4vw, 3rem); text-transform: uppercase; margin-bottom: 10px; }
+    .page-head p { color: var(--text-muted); max-width: 640px; margin: 0 auto; }
+
+    .filter-bar {
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      flex-wrap: wrap;
+      gap: 12px;
+      margin: 0 auto 36px;
+    }
+    .filter-btn {
+      background: #140b0e;
+      border: 1px solid var(--border-color);
+      color: var(--text-main);
+      padding: 10px 22px;
+      border-radius: 999px;
+      font-weight: 700;
+      font-size: 0.86rem;
+      cursor: pointer;
+      transition: 0.2s;
+    }
+    .filter-btn.active, .filter-btn:hover {
+      background: var(--crimson);
+      border-color: var(--crimson-bright);
+      box-shadow: 0 4px 14px rgba(217, 30, 62, 0.35);
+    }
+
+    .titles-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fill, minmax(255px, 1fr));
+      gap: 22px;
+      padding-bottom: 80px;
+    }
+    .title-card {
+      background: var(--bg-card);
+      border: 1px solid var(--border-color);
+      border-radius: 12px;
+      overflow: hidden;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      transition: 0.25s;
+    }
+    .title-card:hover {
+      transform: translateY(-5px);
+      border-color: var(--crimson-bright);
+      box-shadow: 0 10px 25px rgba(158, 22, 46, 0.25);
+    }
+    .title-cover {
+      width: 100%;
+      height: 330px;
+      object-fit: cover;
+      background: #1e0c11;
+      display: block;
+    }
+    .title-body {
+      padding: 18px;
+      flex: 1;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+    }
+    .tag { font-size: 0.75rem; color: var(--crimson-bright); font-weight: 700; margin-bottom: 6px; display: block; text-transform: uppercase; }
+    .title-body h3 { font-size: 1.08rem; margin-bottom: 8px; line-height: 1.35; }
+    .title-body p { font-size: 0.84rem; color: var(--text-muted); margin-bottom: 16px; }
+
+    .card-actions { display: flex; flex-direction: column; gap: 8px; }
+    .btn {
+      display: block; text-align: center; background: var(--crimson); color: #fff;
+      font-weight: 700; font-size: 0.84rem; padding: 10px 14px; border-radius: 6px; transition: 0.2s;
+    }
+    .btn:hover { background: var(--crimson-bright); }
+    .btn-outline { background: transparent; border: 1px solid var(--crimson-bright); }
+    .btn-outline:hover { background: var(--crimson); }
+  </style>
+    </div>
+  </div>
+
+    <script>
+    function filterTitles(status, btn) {
+      document.querySelectorAll('.filter-btn').forEach(b => b.classList.remove('active'));
+      if (btn) btn.classList.add('active');
+
+      document.querySelectorAll('.title-card').forEach(card => {
+        if (status === 'all' || card.dataset.status === status) {
+          card.style.display = 'flex';
+        } else {
+          card.style.display = 'none';
+        }
+      });
+    }
+
+    function sortAlphabetically(btn) {
+      if (btn) {
+        document.querySelectorAll('.filter-btn').forEach(b => b.classList.remove('active'));
+        btn.classList.add('active');
+      }
+
+      const grid = document.getElementById('titles-grid');
+      const cards = Array.from(grid.querySelectorAll('.title-card'));
+
+      cards.sort((a, b) => {
+        const titleA = a.querySelector('h3').textContent.trim();
+        const titleB = b.querySelector('h3').textContent.trim();
+        return titleA.localeCompare(titleB, 'ru');
+      });
+
+      cards.forEach(card => {
+        if (btn) card.style.display = 'flex';
+        grid.appendChild(card);
+      });
+    }
+
+    // Автоматически выстраиваем все 13 тайтлов по алфавиту сразу при загрузке страницы
+    window.addEventListener('DOMContentLoaded', () => {
+      sortAlphabetically();
+    });
+  </script>
+</body>
+</html>

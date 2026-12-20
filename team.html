@@ -1,0 +1,247 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>О команде — REWKA | РЭВКА</title>
+  <link rel="preconnect" href="https://googleapis.com">
+  <link rel="preconnect" href="https://gstatic.com" crossorigin>
+  <link href="https://googleapis.com" rel="stylesheet">
+  <style>
+    :root {
+      --bg-dark: #090607;
+      --bg-card: #140b0e;
+      --burgundy: #4a0d19;
+      --crimson: #9e162e;
+      --crimson-bright: #d91e3e;
+      --text-main: #f3ecee;
+      --text-muted: #a8999e;
+      --border-color: rgba(158, 22, 46, 0.35);
+    }
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+    body {
+      background-color: var(--bg-dark);
+      background-image: radial-gradient(circle at 20% 20%, rgba(74, 13, 25, 0.35) 0%, transparent 50%);
+      color: var(--text-main);
+      font-family: 'Montserrat', sans-serif;
+      line-height: 1.6;
+    }
+    a { color: inherit; text-decoration: none; }
+    .container { max-width: 1120px; margin: 0 auto; padding: 0 20px; }
+
+    header {
+      position: fixed; top: 0; width: 100%; z-index: 100;
+      background: rgba(9, 6, 7, 0.92); backdrop-filter: blur(10px);
+      border-bottom: 1px solid var(--border-color);
+    }
+    .nav-inner { display: flex; justify-content: space-between; align-items: center; height: 66px; }
+    .logo { font-weight: 800; font-size: 1.1rem; text-transform: uppercase; }
+    .logo span { color: var(--crimson-bright); }
+    .btn-back {
+      border: 1px solid var(--crimson-bright); padding: 8px 16px; border-radius: 6px;
+      font-size: 0.85rem; font-weight: 700; transition: 0.2s;
+    }
+    .btn-back:hover { background: var(--crimson); }
+
+    .page-head { padding: 115px 0 32px; text-align: center; }
+    .badge {
+      display: inline-block; background: var(--crimson); color: #fff;
+      font-size: 0.74rem; font-weight: 700; text-transform: uppercase;
+      letter-spacing: 1.2px; padding: 5px 14px; border-radius: 4px; margin-bottom: 12px;
+    }
+    .page-head h1 { font-size: clamp(2rem, 4vw, 3rem); text-transform: uppercase; margin-bottom: 10px; }
+    .page-head p { color: var(--text-muted); max-width: 650px; margin: 0 auto; }
+
+       /* Центрированная сетка для 5 участников (3 сверху, 2 по центру снизу) */
+    .team-grid {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: center;
+      gap: 24px;
+      margin-bottom: 60px;
+    }
+    .member-card {
+      width: 340px;
+      background: var(--bg-card);
+      border: 1px solid var(--border-color);
+      border-radius: 14px;
+      padding: 24px;
+      transition: 0.25s;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+    }
+    .member-card:hover {
+      border-color: var(--crimson-bright);
+      transform: translateY(-4px);
+      box-shadow: 0 8px 22px rgba(158, 22, 46, 0.2);
+    }
+
+    }
+    .member-card {
+      background: var(--bg-card); border: 1px solid var(--border-color);
+      border-radius: 14px; padding: 24px; transition: 0.25s;
+      display: flex; flex-direction: column; justify-content: space-between;
+    }
+    .member-card:hover { border-color: var(--crimson-bright); transform: translateY(-4px); box-shadow: 0 8px 22px rgba(158, 22, 46, 0.2); }
+    .member-top { display: flex; align-items: center; gap: 16px; margin-bottom: 16px; }
+    .member-ava {
+      width: 72px; height: 72px; border-radius: 50%; object-fit: cover;
+      border: 2px solid var(--crimson-bright); background: #260b12; flex-shrink: 0;
+    }
+    .role-badge {
+      display: inline-block; background: var(--crimson); color: #fff;
+      font-size: 0.7rem; font-weight: 700; padding: 3px 10px; border-radius: 4px;
+      text-transform: uppercase; margin-bottom: 5px;
+    }
+    .member-top h3 { font-size: 1.15rem; }
+    .member-desc { font-size: 0.88rem; color: var(--text-muted); margin-bottom: 16px; }
+    .member-titles {
+      border-top: 1px solid rgba(255, 255, 255, 0.08); padding-top: 12px;
+      font-size: 0.84rem;
+    }
+    .member-titles strong { color: var(--crimson-bright); display: block; margin-bottom: 4px; font-size: 0.78rem; text-transform: uppercase; }
+
+    /* Блок набора в команду */
+    .join-box {
+      background: linear-gradient(135deg, #3b0a15, #140b0e);
+      border: 1px solid var(--crimson); border-radius: 14px;
+      padding: 32px; text-align: center; margin-bottom: 80px;
+    }
+    .join-box h2 { font-size: 1.5rem; margin-bottom: 10px; text-transform: uppercase; }
+    .join-box p { color: var(--text-muted); max-width: 600px; margin: 0 auto 20px; font-size: 0.94rem; }
+    .btn {
+      display: inline-block; background: var(--crimson); color: #fff;
+      font-weight: 700; font-size: 0.9rem; padding: 12px 24px; border-radius: 8px; transition: 0.2s;
+    }
+    .btn:hover { background: var(--crimson-bright); }
+  </style>
+</head>
+<body>
+
+  <header>
+    <div class="container nav-inner">
+      <a href="index.html" class="logo">REWKA <span>//</span> РЭВКА</a>
+      <a href="index.html" class="btn-back">← На главную</a>
+    </div>
+  </header>
+
+  <div class="container">
+       <div class="page-head">
+      <span class="badge">Команда перевода // Всё просто и легко</span>
+      <h1>Состав команды «Рэвка»</h1>
+      <p>Пять человек, которые переводят, чистят, верстают и оформляют все 14 тайтлов команды.</p>
+    </div>
+
+    <div class="team-grid">
+      <!-- 1. Рэв -->
+      <div class="member-card">
+        <div>
+          <div class="member-top">
+            <img class="member-ava" src="images/ava_rev.jpg" onerror="this.src='https://placehold.co'" alt="Рэв">
+            <div>
+              <span class="role-badge">Глава // Роль</span>
+              <h3>Рэв</h3>
+            </div>
+          </div>
+          <p class="member-desc">Описание обязанностей Рэв (впиши сюда, за что отвечает).</p>
+        </div>
+        <div class="member-titles">
+          <strong>Тайтлы в работе:</strong>
+          Тёмный демон, Спин-офф, Ватц...
+        </div>
+      </div>
+
+      <!-- 2. Молли -->
+      <div class="member-card">
+        <div>
+          <div class="member-top">
+            <img class="member-ava" src="images/ava_molly.jpg" onerror="this.src='https://placehold.co'" alt="Молли">
+            <div>
+              <span class="role-badge">Роль в команде</span>
+              <h3>Молли</h3>
+            </div>
+          </div>
+          <p class="member-desc">Описание обязанностей Молли (перевод, клин, тайп или редактура).</p>
+        </div>
+        <div class="member-titles">
+          <strong>Тайтлы в работе:</strong>
+          Укажи тайтлы Молли
+        </div>
+      </div>
+
+      <!-- 3. Норик -->
+      <div class="member-card">
+        <div>
+          <div class="member-top">
+            <img class="member-ava" src="images/ava_norik.jpg" onerror="this.src='https://placehold.co'" alt="Норик">
+            <div>
+              <span class="role-badge">Роль в команде</span>
+              <h3>Норик</h3>
+            </div>
+          </div>
+          <p class="member-desc">Описание обязанностей Норика (перевод, клин, тайп или редактура).</p>
+        </div>
+        <div class="member-titles">
+          <strong>Тайтлы в работе:</strong>
+          Укажи тайтлы Норика
+        </div>
+      </div>
+
+      <!-- 4. Ями -->
+      <div class="member-card">
+        <div>
+          <div class="member-top">
+            <img class="member-ava" src="images/ava_yami.jpg" onerror="this.src='https://placehold.co'" alt="Ями">
+            <div>
+              <span class="role-badge">Роль в команде</span>
+              <h3>Ями</h3>
+            </div>
+          </div>
+          <p class="member-desc">Описание обязанностей Ями (перевод, клин, тайп или редактура).</p>
+        </div>
+        <div class="member-titles">
+          <strong>Тайтлы в работе:</strong>
+          Укажи тайтлы Ями
+        </div>
+      </div>
+
+      <!-- 5. Грэйс -->
+      <div class="member-card">
+        <div>
+          <div class="member-top">
+            <img class="member-ava" src="images/ava_grace.jpg" onerror="this.src='https://placehold.co'" alt="Грэйс">
+            <div>
+              <span class="role-badge">Роль в команде</span>
+              <h3>Грэйс</h3>
+            </div>
+          </div>
+          <p class="member-desc">Описание обязанностей Грэйс (перевод, клин, тайп или редактура).</p>
+        </div>
+        <div class="member-titles">
+          <strong>Тайтлы в работе:</strong>
+          Укажи тайтлы Грэйс
+        </div>
+      </div>
+    </div>
+
+    <div class="join-box">
+      <h2>Хочешь вступить в «Рэвку»?</h2>
+      <p>Нам всегда пригодятся ответственные переводчики, клинеры и тайперы! Опыт не обязателен — главное желание работать в команде и любовь к манге.</p>
+      <a href="https://t.me" target="_blank" class="btn">Написать в @rewka_ru</a>
+    </div>
+  </div>
+
+  <script>
+    function filterRole(role, btn) {
+      document.querySelectorAll('.filter-btn').forEach(b => b.classList.remove('active'));
+      if (btn) btn.classList.add('active');
+
+      document.querySelectorAll('.member-card').forEach(card => {
+        const roles = card.dataset.role || '';
+        card.style.display = (role === 'all' || roles.includes(role)) ? 'flex' : 'none';
+      });
+    }
+  </script>
+</body>
+</html>

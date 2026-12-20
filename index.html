@@ -1,0 +1,702 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<meta name="robots" content="noindex, nofollow" />
+  <title>REWKA | РЭВКА — Официальный портал команды перевода</title>
+  <link rel="preconnect" href="https://googleapis.com">
+  <link rel="preconnect" href="https://gstatic.com" crossorigin>
+  <link href="https://googleapis.com" rel="stylesheet">
+  <style>
+    :root {
+      --bg-dark: #090607;
+      --bg-card: #140b0e;
+      --burgundy: #4a0d19;
+      --crimson: #9e162e;
+      --crimson-bright: #d91e3e;
+      --text-main: #f3ecee;
+      --text-muted: #a8999e;
+      --border-color: rgba(158, 22, 46, 0.35);
+    }
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+    html { scroll-behavior: smooth; }
+    body {
+      background-color: var(--bg-dark);
+      background-image:
+        radial-gradient(circle at 15% 15%, rgba(74, 13, 25, 0.4) 0%, transparent 45%),
+        radial-gradient(circle at 85% 75%, rgba(158, 22, 46, 0.25) 0%, transparent 50%);
+      color: var(--text-main);
+      font-family: 'Montserrat', sans-serif;
+      line-height: 1.6;
+      overflow-x: hidden;
+    }
+    a { color: inherit; text-decoration: none; }
+    .container { max-width: 1160px; margin: 0 auto; padding: 0 20px; }
+
+    /* Шапка */
+    header {
+      position: fixed; top: 0; width: 100%; z-index: 100;
+      background: rgba(9, 6, 7, 0.92); backdrop-filter: blur(10px);
+      border-bottom: 1px solid var(--border-color);
+    }
+    .nav-inner { display: flex; justify-content: space-between; align-items: center; height: 66px; }
+    .logo { font-weight: 800; font-size: 1.1rem; letter-spacing: 1px; text-transform: uppercase; }
+    .logo span { color: var(--crimson-bright); }
+    .nav-links { display: flex; gap: 20px; font-size: 0.88rem; font-weight: 600; }
+    .nav-links a:hover { color: var(--crimson-bright); }
+
+    /* Верхний баннер опроса */
+    .poll-alert-banner {
+      background: linear-gradient(90deg, #5e0e1e, #9e162e, #4a0d19);
+      border-bottom: 1px solid var(--crimson-bright);
+      padding: 12px 0;
+      margin-top: 66px;
+    }
+    .poll-alert-inner {
+      display: flex; flex-wrap: wrap; justify-content: space-between; align-items: center;
+      gap: 12px; font-size: 0.9rem; font-weight: 600;
+    }
+
+    /* Обложка с кнопками сбоку */
+    .hero-banner {
+      position: relative;
+      min-height: 480px;
+      border-bottom: 2px solid var(--crimson);
+      display: flex;
+      align-items: center;
+      background:
+        linear-gradient(to top, #090607 8%, rgba(74, 13, 25, 0.72) 55%, rgba(9, 6, 7, 0.55) 100%),
+        url('images/banner_1.png') center/cover no-repeat;
+    }
+    .hero-grid {
+      display: flex; align-items: center; justify-content: space-between;
+      gap: 32px; padding: 45px 0; width: 100%;
+    }
+    .hero-main { flex: 1; max-width: 680px; }
+    .badge {
+      display: inline-block; background: var(--crimson); color: #fff;
+      font-size: 0.75rem; font-weight: 700; text-transform: uppercase;
+      letter-spacing: 1.5px; padding: 6px 14px; border-radius: 4px; margin-bottom: 14px;
+    }
+    .hero h1 { font-size: clamp(1.9rem, 4vw, 3.2rem); font-weight: 800; line-height: 1.15; margin-bottom: 12px; text-transform: uppercase; }
+    .hero-desc {
+      background: rgba(20, 11, 14, 0.85);
+      border-left: 4px solid var(--crimson-bright);
+      padding: 16px 20px; border-radius: 0 8px 8px 0; font-size: 0.96rem; margin-top: 18px;
+    }
+    .hero-links-box {
+      background: rgba(16, 8, 11, 0.9); border: 1px solid var(--border-color);
+      border-radius: 12px; padding: 22px; width: 310px; flex-shrink: 0;
+      display: flex; flex-direction: column; gap: 10px; backdrop-filter: blur(8px);
+    }
+    .hero-links-title {
+      font-size: 0.8rem; font-weight: 700; text-transform: uppercase;
+      letter-spacing: 1px; color: var(--crimson-bright); margin-bottom: 4px;
+    }
+    .hero-links-box .btn { width: 100%; text-align: center; }
+
+    section { padding: 60px 0; }
+    .section-title { font-size: 1.75rem; font-weight: 800; text-transform: uppercase; margin-bottom: 8px; display: flex; align-items: center; gap: 12px; }
+    .section-title::before { content: ""; width: 9px; height: 26px; background: var(--crimson-bright); border-radius: 2px; }
+    .section-subtitle { color: var(--text-muted); margin-bottom: 28px; font-size: 0.94rem; }
+
+    /* Шахматная сетка разделов */
+    .chess-grid { display: grid; grid-template-columns: repeat(4, 1fr); gap: 16px; }
+    .chess-card {
+      padding: 24px 18px; border-radius: 10px; border: 1px solid var(--border-color);
+      transition: 0.25s; display: flex; flex-direction: column; justify-content: space-between; min-height: 155px;
+    }
+    .chess-card:nth-child(1), .chess-card:nth-child(3), .chess-card:nth-child(6), .chess-card:nth-child(8) {
+      background: linear-gradient(145deg, #3b0a15, #17080c);
+    }
+    .chess-card:nth-child(2), .chess-card:nth-child(4), .chess-card:nth-child(5), .chess-card:nth-child(7) {
+      background: linear-gradient(145deg, #140d0f, #0c0708);
+    }
+    .chess-card:hover { transform: translateY(-4px); border-color: var(--crimson-bright); box-shadow: 0 8px 20px rgba(158, 22, 46, 0.25); }
+    .chess-num { font-size: 0.78rem; font-weight: 700; color: var(--crimson-bright); margin-bottom: 6px; }
+    .chess-card h3 { font-size: 1.08rem; margin-bottom: 6px; }
+    .chess-card p { font-size: 0.84rem; color: var(--text-muted); }
+
+    /* Компактный блок-анонс опроса */
+    .poll-teaser {
+      background: linear-gradient(135deg, #2b0810, #140b0e);
+      border: 1px solid var(--crimson); border-radius: 14px;
+      padding: 28px 32px; display: flex; flex-wrap: wrap;
+      align-items: center; justify-content: space-between; gap: 24px;
+    }
+    .poll-teaser-text { max-width: 680px; }
+    .poll-teaser-text h2 { font-size: 1.55rem; text-transform: uppercase; margin-bottom: 8px; }
+    .poll-teaser-text p { color: var(--text-muted); font-size: 0.94rem; }
+    .poll-teaser-actions { display: flex; flex-wrap: wrap; gap: 12px; }
+
+    /* Новости */
+    .grid-2 { display: grid; grid-template-columns: repeat(auto-fit, minmax(300px, 1fr)); gap: 20px; }
+    .card { background: var(--bg-card); border: 1px solid var(--border-color); border-radius: 10px; padding: 22px; display: flex; flex-direction: column; justify-content: space-between; }
+    .tag { font-size: 0.78rem; color: var(--crimson-bright); font-weight: 700; margin-bottom: 6px; display: block; text-transform: uppercase; }
+    .card h4 { font-size: 1.08rem; margin-bottom: 8px; }
+    .card p { font-size: 0.88rem; color: var(--text-muted); margin-bottom: 16px; }
+
+    .btn {
+      display: inline-block; background: var(--crimson); color: #fff;
+      font-weight: 700; font-size: 0.86rem; padding: 10px 18px; border-radius: 6px; border: none; cursor: pointer; transition: 0.2s; text-align: center;
+    }
+    .btn:hover { background: var(--crimson-bright); }
+    .btn-outline { background: transparent; border: 1px solid var(--crimson-bright); }
+    .btn-outline:hover { background: var(--crimson); }
+
+               /* Карусель 13 тайтлов с фокусом по центру */
+    .carousel-wrapper {
+      position: relative;
+      display: flex;
+      align-items: center;
+      padding: 15px 0;
+    }
+    .side-arrow {
+      position: absolute;
+      top: 50%;
+      transform: translateY(-50%);
+      z-index: 20;
+      width: 48px;
+      height: 48px;
+      border-radius: 50%;
+      background: rgba(16, 8, 11, 0.92);
+      border: 1px solid var(--crimson-bright);
+      color: #fff;
+      font-size: 1.3rem;
+      font-weight: 800;
+      cursor: pointer;
+      backdrop-filter: blur(6px);
+      box-shadow: 0 4px 18px rgba(0, 0, 0, 0.8);
+      transition: 0.25s;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+    }
+    .side-arrow:hover {
+      background: var(--crimson-bright);
+      transform: translateY(-50%) scale(1.08);
+    }
+    .side-arrow.prev { left: 0; }
+    .side-arrow.next { right: 0; }
+
+    .titles-track {
+      display: flex;
+      align-items: center;
+      gap: 22px;
+      overflow-x: auto;
+      scroll-behavior: smooth;
+      scroll-snap-type: x mandatory;
+      /* Отступы по краям, чтобы 1-я и 13-я карточки могли встать ровно по центру */
+      padding: 25px calc(50% - 115px);
+      scrollbar-width: none;
+    }
+    .titles-track::-webkit-scrollbar { display: none; }
+
+    .mini-title-card {
+      min-width: 230px;
+      max-width: 230px;
+      background: var(--bg-card);
+      border: 1px solid var(--border-color);
+      border-radius: 12px;
+      overflow: hidden;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      flex-shrink: 0;
+      scroll-snap-align: center;
+      cursor: pointer;
+      /* По умолчанию (крайние боковые карточки) — маленькие и полупрозрачные */
+      opacity: 0.32;
+      transform: scale(0.82);
+      transition: transform 0.35s ease, opacity 0.35s ease, border-color 0.35s ease, box-shadow 0.35s ease;
+    }
+    /* Соседние карточки (слева и справа от центральной) */
+    .mini-title-card.near {
+      opacity: 0.68;
+      transform: scale(0.93);
+    }
+    /* Активная карточка строго по центру */
+    .mini-title-card.active {
+      opacity: 1;
+      transform: scale(1.06);
+      border-color: var(--crimson-bright);
+      box-shadow: 0 12px 30px rgba(217, 30, 62, 0.32);
+      z-index: 5;
+    }
+
+    .mini-title-card img {
+      width: 100%;
+      height: 290px;
+      object-fit: cover;
+      background: #1e0c11;
+      display: block;
+    }
+    .mini-title-body {
+      padding: 14px;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      flex: 1;
+    }
+    .mini-title-body h4 {
+      font-size: 0.96rem;
+      margin-bottom: 10px;
+      line-height: 1.35;
+    }
+    .mini-title-body .btn {
+      padding: 8px 12px;
+      font-size: 0.8rem;
+      width: 100%;
+    }
+
+    @media (max-width: 600px) {
+      .side-arrow.prev { left: 4px; }
+      .side-arrow.next { right: 4px; }
+    }
+
+
+    /* Подвал со столбиками ссылок и контактов */
+    footer {
+      border-top: 1px solid var(--border-color); padding: 48px 0 32px;
+      color: var(--text-muted); font-size: 0.88rem; background: #060405;
+    }
+    .footer-grid {
+      display: grid; grid-template-columns: 1.4fr 1fr 1fr; gap: 32px; margin-bottom: 32px;
+    }
+    .footer-col h4 {
+      color: var(--text-main); font-size: 0.95rem; text-transform: uppercase;
+      letter-spacing: 0.5px; margin-bottom: 14px;
+    }
+    .footer-list { list-style: none; display: flex; flex-direction: column; gap: 8px; }
+    .footer-list a:hover { color: var(--crimson-bright); transition: 0.2s; }
+    .footer-bottom {
+      border-top: 1px solid rgba(255, 255, 255, 0.06); padding-top: 20px;
+      text-align: center; font-size: 0.82rem;
+    }
+    @media (max-width: 760px) { .footer-grid { grid-template-columns: 1fr; } }
+
+
+    @media (max-width: 900px) { .chess-grid { grid-template-columns: repeat(2, 1fr); } .nav-links { display: none; } }
+    @media (max-width: 860px) { .hero-grid { flex-direction: column; align-items: stretch; } .hero-links-box { width: 100%; } }
+    @media (max-width: 520px) { .chess-grid { grid-template-columns: 1fr; } }
+  </style>
+</head>
+<body>
+
+  <header>
+    <div class="container nav-inner">
+      <a href="index.html" class="logo">REWKA <span>//</span> РЭВКА</a>
+      <nav class="nav-links">
+        <a href="titles.html">Тайтлы</a>
+        <a href="schedule.html">Расписание</a>
+        <a href="chronicle.html">Летопись</a>
+        <a href="iceberg.html">Айсберг</a>
+        <a href="team.html">О команде</a>
+        <a href="poll-2026.html">Опрос 2026</a>
+      </nav>
+    </div>
+  </header>
+
+  <!-- Верхний баннер, посвящённый опросу -->
+  <div class="poll-alert-banner">
+    <div class="container poll-alert-inner">
+      <span>🔥 Опрос «Тёмный демон 2026» открыт до 30.12 (23:59)! Успей отдать свой голос за любимых персонажей.</span>
+      <div style="display:flex; gap:10px; flex-wrap:wrap;">
+        <a href="https://google.com" target="_blank" class="btn" style="background:#090607;">Пройти опрос</a>
+        <a href="poll-2026.html" class="btn btn-outline">Итоги 2026</a>
+      </div>
+    </div>
+  </div>
+
+  <!-- Обложка -->
+  <div class="hero">
+    <div class="hero-banner">
+      <div class="container hero-grid">
+        <div class="hero-main">
+          <span class="badge">Команда перевода // Всё просто и легко</span>
+          <h1>REWKA | РЭВКА</h1>
+          <div class="hero-desc">
+            <strong>Официальный портал команды перевода «Рэвка»!</strong> Здесь собраны наши тайтлы с ссылками на MangaLib, календарь выхода глав в Японии, новости команды, летопись событий и интерактивный айсберг.
+          </div>
+        </div>
+
+        <div class="hero-links-box">
+          <div class="hero-links-title">Наши соцсети и читалки</div>
+          <a href="https://t.me" target="_blank" class="btn">ТГК команды @rewka_ru</a>
+          <a href="https://t.me" target="_blank" class="btn btn-outline">ТГК по Tougen Anki</a>
+          <a href="#" target="_blank" class="btn btn-outline">Мы на MangaLib</a>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- Шахматная сетка разделов (только кнопки на отдельные страницы) -->
+  <section id="sections">
+    <div class="container">
+      <h2 class="section-title">Разделы портала</h2>
+      <p class="section-subtitle">Выбери нужную страницу сайта команды «Рэвка»</p>
+
+      <div class="chess-grid">
+        <a href="titles.html" class="chess-card">
+          <div><div class="chess-num">01</div><h3>Тайтлы</h3></div>
+          <p>Каталог проектов команды со ссылками на MangaLib и страницами тайтлов.</p>
+        </a>
+
+        <a href="schedule.html" class="chess-card">
+          <div><div class="chess-num">02</div><h3>Расписание</h3></div>
+          <p>Интерактивный календарь выхода глав на японском и отметки перерывов.</p>
+        </a>
+
+        <a href="chronicle.html" class="chess-card">
+          <div><div class="chess-num">03</div><h3>Летопись</h3></div>
+          <p>Вертикальная хронология важных дат и событий команды «Рэвка».</p>
+        </a>
+
+        <a href="iceberg.html" class="chess-card">
+          <div><div class="chess-num">04</div><h3>Айсберг</h3></div>
+          <p>Интерактивная картинка с уровнями глубины и локальными мемами.</p>
+        </a>
+
+        <a href="#news" class="chess-card">
+          <div><div class="chess-num">08</div><h3>Новости</h3></div>
+          <p>Свежие анонсы релизов и важные объявления команды.</p>
+        </a>
+
+        <a href="team.html" class="chess-card">
+          <div><div class="chess-num">05</div><h3>О команде</h3></div>
+          <p>Участники «Рэвки», их роли и тайтлы, над которыми они работают.</p>
+        </a>
+      </div>
+    </div>
+  </section>
+
+  <!-- Компактный раздел-переход на Опрос Тёмный демон 2026 -->
+  <section style="padding-top: 10px; padding-bottom: 30px;">
+    <div class="container">
+      <div class="poll-teaser">
+        <div class="poll-teaser-text">
+          <span class="tag">СПЕЦПРОЕКТ // ИТОГИ 30 ДЕКАБРЯ</span>
+          <h2>Опрос «Тёмный демон 2026»</h2>
+          <p>Большое фандомное голосование по 292 главе манги Tougen Anki: любимые и нелюбимые Они и Момотаро, лучшая обложка тома, арка и Дитя Кишина. Итоги будут опубликованы на отдельной странице 30.12 в 23:59.</p>
+        </div>
+        <div class="poll-teaser-actions">
+          <a href="poll-2026.html" class="btn">Страница результатов</a>
+          <a href="https://google.com" target="_blank" class="btn btn-outline">Голосовать</a>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Новости команды -->
+  <section id="news">
+    <div class="container">
+      <h2 class="section-title">Новости команды</h2>
+      <p class="section-subtitle">Актуальные события и объявления «Рэвки»</p>
+
+      <div class="grid-2">
+        <div class="card">
+          <div>
+            <span class="tag">ОБНОВЛЕНИЕ ПОРТАЛА</span>
+            <h4>Запуск официального сайта команды «Рэвка»</h4>
+            <p>Мы разделили портал на удобные разделы: теперь у тайтлов, расписания выхода глав, летописи и айсберга есть свои отдельные страницы.</p>
+          </div>
+          <a href="https://t.me" target="_blank" class="btn btn-outline">Обсудить в @rewka_ru</a>
+        </div>
+
+        <div class="card">
+          <div>
+            <span class="tag">ГОЛОСОВАНИЕ ДО 30.12</span>
+            <h4>Идёт приём голосов в опросе «Тёмный демон 2026»</h4>
+            <p>Не забудьте поучаствовать в опросе до 30 декабря (23:59) — ваши голоса определят победителей во всех номинациях!</p>
+          </div>
+          <a href="poll-2026.html" class="btn btn-outline">Открыть страницу опроса</a>
+        </div>
+      </div>
+    </div>
+  </section>
+
+    <!-- Карусель 13 тайтлов -->
+    <!-- Карусель 13 тайтлов -->
+  <section id="titles-carousel" style="padding-top: 20px;">
+    <div class="container">
+      <h2 class="section-title">Наши тайтлы</h2>
+
+      <div class="carousel-wrapper">
+        
+        <div class="titles-track" id="titles-track">
+          <!-- ЗДЕСЬ ОСТАЮТСЯ ВСЕ ТВОИ 13 КАРТОЧЕК mini-title-card БЕЗ ИЗМЕНЕНИЙ -->
+
+        <!-- Тайтл 1 -->
+                <!-- 1 -->
+        <div class="mini-title-card">
+          <img src="images/kroli.jpg" alt="Два кролика-экзорциста">
+          <div class="mini-title-body">
+            <div><span class="tag">Завершён</span><h4>Два кролика-экзорциста</h4></div>
+            <a href="titles.html" class="btn btn-outline">Открыть тайтл</a>
+          </div>
+        </div>
+
+        <!-- 2 -->
+        <div class="mini-title-card">
+          <img src="images/school.jpg" alt="Дисциплинарный комитет старшей школы кулачного боя">
+          <div class="mini-title-body">
+            <div><span class="tag">Завершён</span><h4>Дисциплинарный комитет старшей школы кулачного боя</h4></div>
+            <a href="titles.html" class="btn btn-outline">Открыть тайтл</a>
+          </div>
+        </div>
+
+        <!-- 3 -->
+        <div class="mini-title-card">
+          <img src="images/kanoka.jpg" alt="Канока, Охотник на Демонов">
+          <div class="mini-title-body">
+            <div><span class="tag">Перевод продолжается</span><h4>Канока, Охотник на Демонов</h4></div>
+            <a href="titles.html" class="btn btn-outline">Открыть тайтл</a>
+          </div>
+        </div>
+
+        <!-- 4 -->
+        <div class="mini-title-card">
+          <img src="images/MelancoKilling.jpg" alt="Меланхоличное убийство">
+          <div class="mini-title-body">
+            <div><span class="tag">Онгоинг</span><h4>Меланхоличное убийство</h4></div>
+            <a href="titles.html" class="btn btn-outline">Открыть тайтл</a>
+          </div>
+        </div>
+
+        <!-- 5 -->
+        <div class="mini-title-card">
+          <img src="images/DeadAccount.jpg" alt="Мёртвый Аккаунт">
+          <div class="mini-title-body">
+            <div><span class="tag">Онгоинг</span><h4>Мёртвый Аккаунт</h4></div>
+            <a href="titles.html" class="btn btn-outline">Открыть тайтл</a>
+          </div>
+        </div>
+
+        <!-- 6 -->
+        <div class="mini-title-card">
+          <img src="images/police.jpg" alt="Отвратительный полицейский">
+          <div class="mini-title-body">
+            <div><span class="tag">Завершён</span><h4>Отвратительный полицейский</h4></div>
+            <a href="titles.html" class="btn btn-outline">Открыть тайтл</a>
+          </div>
+        </div>
+
+        <!-- 7 -->
+        <div class="mini-title-card">
+          <img src="images/SexMens.jpg" alt="Секси бойс">
+          <div class="mini-title-body">
+            <div><span class="tag">Онгоинг</span><h4>Секси бойс</h4></div>
+            <a href="titles.html" class="btn btn-outline">Открыть тайтл</a>
+          </div>
+        </div>
+
+               <!-- 8 -->
+        <div class="mini-title-card">
+          <img src="images/gray.jpg" alt="Серый экзорцист">
+          <div class="mini-title-body">
+            <div><span class="tag">Завершён</span><h4>Серый экзорцист</h4></div>
+            <a href="titles.html" class="btn btn-outline">Открыть тайтл</a>
+          </div>
+        </div>
+
+        <!-- 9 -->
+        <div class="mini-title-card">
+          <img src="images/darwin.jpg" alt="Смертные грехи Дарвина">
+          <div class="mini-title-body">
+            <div><span class="tag">Онгоинг</span><h4>Смертные грехи Дарвина</h4></div>
+            <a href="titles.html" class="btn btn-outline">Открыть тайтл</a>
+          </div>
+        </div>
+
+        <!-- 10 -->
+        <div class="mini-title-card">
+          <img src="images/klinok.png" alt="Сумеречный клинок">
+          <div class="mini-title-body">
+            <div><span class="tag">Онгоинг</span><h4>Сумеречный клинок</h4></div>
+            <a href="titles.html" class="btn btn-outline">Открыть тайтл</a>
+          </div>
+        </div>
+
+        <!-- 11 -->
+        <div class="mini-title-card">
+          <img src="images/tougen.jpg" alt="Тёмный демон (Tougen Anki)">
+          <div class="mini-title-body">
+            <div><span class="tag">Онгоинг</span><h4>Тёмный демон (Tougen Anki)</h4></div>
+            <a href="tougen-anki.html" class="btn">Открыть тайтл</a>
+          </div>
+        </div>
+
+        <!-- 12 -->
+        <div class="mini-title-card">
+          <img src="images/gaiden.jpg" alt="Тёмный демон: спин-офф">
+          <div class="mini-title-body">
+            <div><span class="tag">Онгоинг // Спин-офф</span><h4>Тёмный демон: спин-офф. Момокадо и Момока</h4></div>
+            <a href="titles.html" class="btn btn-outline">Открыть тайтл</a>
+          </div>
+        </div>
+
+        <!-- 13 -->
+        <div class="mini-title-card">
+          <img src="images/vatz.jpg" alt="Ватц (VATZ)">
+          <div class="mini-title-body">
+            <div><span class="tag">Онгоинг // Новинка</span><h4>Ватц (VATZ)</h4></div>
+            <a href="titles.html" class="btn btn-outline">Открыть тайтл</a>
+          </div>
+        </div>
+
+        <!-- 14 -->
+        <div class="mini-title-card">
+          <img src="images/NoizuRingu.jpg" alt="Шумовое кольцо">
+          <div class="mini-title-body">
+            <div><span class="tag">Онгоинг</span><h4>Шумовое кольцо</h4></div>
+            <a href="titles.html" class="btn btn-outline">Открыть тайтл</a>
+          </div>
+        </div>
+
+      </div>
+    </div>
+  </section>
+
+
+  <footer>
+    <div class="container">
+      <div class="footer-grid">
+        <div class="footer-col">
+          <h4>REWKA | РЭВКА</h4>
+          <p>Команда перевода. Всё просто и легко. Официальный портал с нашими тайтлами, расписанием глав и фан-базой.</p>
+        </div>
+
+        <div class="footer-col">
+          <h4>Разделы сайта</h4>
+          <ul class="footer-list">
+            <li><a href="index.html">Главная</a></li>
+            <li><a href="titles.html">Тайтлы</a></li>
+            <li><a href="schedule.html">Расписание</a></li>
+            <li><a href="chronicle.html">Летопись команды</a></li>
+            <li><a href="iceberg.html">Айсберг команды</a></li>
+            <li><a href="team.html">О команде</a></li>
+            <li><a href="poll-2026.html">Опрос Тёмный демон 2026</a></li>
+            <li><a href="articles.html">Статьи и интервью</a></li>
+          </ul>
+        </div>
+
+        <div class="footer-col">
+          <h4>Контакты для связи</h4>
+          <ul class="footer-list">
+            <li><a href="https://t.me" target="_blank">Основной ТГК: @rewka_ru</a></li>
+            <li><a href="https://t.me" target="_blank">Связаться / Набор в команду</a></li>
+            <li><a href="#" target="_blank">Профиль на MangaLib</a></li>
+          </ul>
+        </div>
+      </div>
+
+      <div class="footer-bottom">
+        © 2026 Команда перевода «REWKA | РЭВКА»
+      </div>
+    </div>
+  </footer>
+
+        <script>
+    const track = document.getElementById('titles-track');
+    const origCards = Array.from(track.querySelectorAll('.mini-title-card'));
+    const cloneCount = 3;
+
+    origCards.slice(-cloneCount).reverse().forEach(card => {
+      const clone = card.cloneNode(true);
+      clone.dataset.clone = 'true';
+      track.insertBefore(clone, track.firstChild);
+    });
+    origCards.slice(0, cloneCount).forEach(card => {
+      const clone = card.cloneNode(true);
+      clone.dataset.clone = 'true';
+      track.appendChild(clone);
+    });
+
+    const allCards = Array.from(track.querySelectorAll('.mini-title-card'));
+    const stepWidth = 252;
+    let isJumping = false;
+
+    // Центрирует нужную карточку ТОЛЬКО внутри ленты карусели, не дёргая всю страницу
+    function centerCardOnlyHorizontal(card, smooth = true) {
+      const targetLeft = card.offsetLeft - (track.clientWidth / 2) + (card.offsetWidth / 2);
+      track.scrollTo({
+        left: targetLeft,
+        behavior: smooth ? 'smooth' : 'auto'
+      });
+    }
+
+    function updateCarouselFocus() {
+      const trackRect = track.getBoundingClientRect();
+      const centerX = trackRect.left + trackRect.width / 2;
+
+      let closestIndex = 0;
+      let minDistance = Infinity;
+
+      allCards.forEach((card, idx) => {
+        const rect = card.getBoundingClientRect();
+        const cardCenter = rect.left + rect.width / 2;
+        const dist = Math.abs(centerX - cardCenter);
+        if (dist < minDistance) {
+          minDistance = dist;
+          closestIndex = idx;
+        }
+      });
+
+      allCards.forEach((card, idx) => {
+        card.classList.remove('active', 'near');
+        if (idx === closestIndex) {
+          card.classList.add('active');
+        } else if (Math.abs(idx - closestIndex) === 1) {
+          card.classList.add('near');
+        }
+      });
+    }
+
+    function handleInfiniteLoop() {
+      if (isJumping) return;
+      const totalOrig = origCards.length;
+      const minScroll = stepWidth * (cloneCount - 1);
+      const maxScroll = stepWidth * (totalOrig + cloneCount);
+
+      if (track.scrollLeft <= minScroll) {
+        isJumping = true;
+        track.style.scrollBehavior = 'auto';
+        track.scrollLeft += totalOrig * stepWidth;
+        track.style.scrollBehavior = 'smooth';
+        updateCarouselFocus();
+        setTimeout(() => { isJumping = false; }, 40);
+      } else if (track.scrollLeft >= maxScroll) {
+        isJumping = true;
+        track.style.scrollBehavior = 'auto';
+        track.scrollLeft -= totalOrig * stepWidth;
+        track.style.scrollBehavior = 'smooth';
+        updateCarouselFocus();
+        setTimeout(() => { isJumping = false; }, 40);
+      }
+    }
+
+    allCards.forEach(card => {
+      card.addEventListener('click', (e) => {
+        if (!card.classList.contains('active')) {
+          e.preventDefault();
+          centerCardOnlyHorizontal(card, true);
+        }
+      });
+    });
+
+    track.addEventListener('scroll', () => {
+      updateCarouselFocus();
+      handleInfiniteLoop();
+    });
+    window.addEventListener('resize', updateCarouselFocus);
+
+    setTimeout(() => {
+      if (allCards[cloneCount]) {
+        centerCardOnlyHorizontal(allCards[cloneCount], false);
+      }
+      updateCarouselFocus();
+    }, 50);
+  </script>
+</body>
+</html>

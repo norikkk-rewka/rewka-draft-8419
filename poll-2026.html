@@ -1,0 +1,529 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Опрос «Тёмный демон 2026» — REWKA | РЭВКА</title>
+  <link rel="preconnect" href="https://googleapis.com">
+  <link rel="preconnect" href="https://gstatic.com" crossorigin>
+  <link href="https://googleapis.com" rel="stylesheet">
+  <style>
+    :root {
+      --bg-dark: #090607;
+      --bg-card: #140b0e;
+      --burgundy: #4a0d19;
+      --crimson: #9e162e;
+      --crimson-bright: #d91e3e;
+      --text-main: #f3ecee;
+      --text-muted: #a8999e;
+      --border-color: rgba(158, 22, 46, 0.35);
+    }
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+    body {
+      background-color: var(--bg-dark);
+      background-image: radial-gradient(circle at 20% 15%, rgba(74, 13, 25, 0.4) 0%, transparent 50%);
+      color: var(--text-main);
+      font-family: 'Montserrat', sans-serif;
+      line-height: 1.6;
+    }
+    a { color: inherit; text-decoration: none; }
+    .container { max-width: 1120px; margin: 0 auto; padding: 0 20px; }
+
+    header {
+      position: fixed; top: 0; width: 100%; z-index: 100;
+      background: rgba(9, 6, 7, 0.92); backdrop-filter: blur(10px);
+      border-bottom: 1px solid var(--border-color);
+    }
+    .nav-inner { display: flex; justify-content: space-between; align-items: center; height: 66px; }
+    .logo { font-weight: 800; font-size: 1.1rem; text-transform: uppercase; }
+    .logo span { color: var(--crimson-bright); }
+    .btn-back {
+      border: 1px solid var(--crimson-bright); padding: 8px 16px; border-radius: 6px;
+      font-size: 0.85rem; font-weight: 700; transition: 0.2s;
+    }
+    .btn-back:hover { background: var(--crimson); }
+
+    .page-head { padding: 115px 0 32px; text-align: center; }
+    .badge {
+      display: inline-block; background: var(--crimson); color: #fff;
+      font-size: 0.74rem; font-weight: 700; text-transform: uppercase;
+      letter-spacing: 1.2px; padding: 5px 14px; border-radius: 4px; margin-bottom: 12px;
+    }
+    .page-head h1 { font-size: clamp(1.9rem, 4vw, 3rem); text-transform: uppercase; margin-bottom: 10px; }
+    .page-head p { color: var(--text-muted); max-width: 680px; margin: 0 auto; font-size: 0.95rem; }
+
+    .vote-banner {
+      background: linear-gradient(135deg, #2d0912, #140b0e);
+      border: 1px solid var(--crimson); border-radius: 14px;
+      padding: 22px 26px; margin-bottom: 36px;
+      display: flex; flex-wrap: wrap; justify-content: space-between; align-items: center; gap: 18px;
+    }
+    .vote-banner h3 { font-size: 1.15rem; margin-bottom: 4px; }
+    .vote-banner p { color: var(--text-muted); font-size: 0.88rem; }
+    .btn {
+      display: inline-block; background: var(--crimson); color: #fff;
+      font-weight: 700; font-size: 0.88rem; padding: 11px 22px; border-radius: 8px; transition: 0.2s;
+    }
+    .btn:hover { background: var(--crimson-bright); }
+
+    .sec-title {
+      font-size: 1.35rem; text-transform: uppercase; margin-bottom: 14px;
+      display: flex; align-items: center; gap: 10px;
+    }
+    .sec-title::before { content: ""; width: 8px; height: 22px; background: var(--crimson-bright); border-radius: 2px; }
+
+    .tabs-wrap { display: flex; flex-wrap: wrap; gap: 9px; margin-bottom: 22px; }
+    .poll-tab {
+      background: var(--bg-card); border: 1px solid var(--border-color); color: var(--text-main);
+      padding: 9px 16px; border-radius: 999px; font-weight: 700; font-size: 0.82rem;
+      cursor: pointer; transition: 0.2s; font-family: inherit;
+    }
+    .poll-tab.active, .poll-tab:hover {
+      background: var(--crimson); border-color: var(--crimson-bright);
+      box-shadow: 0 4px 14px rgba(217, 30, 62, 0.35);
+    }
+
+    .results-board {
+      background: var(--bg-card); border: 1px solid var(--border-color);
+      border-radius: 16px; padding: 28px; margin-bottom: 45px;
+    }
+    .board-header { border-bottom: 1px solid rgba(255, 255, 255, 0.08); padding-bottom: 14px; margin-bottom: 22px; }
+    .board-header span { font-size: 0.75rem; color: var(--crimson-bright); font-weight: 800; text-transform: uppercase; display: block; margin-bottom: 4px; }
+    .board-header h2 { font-size: 1.4rem; }
+
+       /* Пьедестал без рамок: чистые постеры с тенью вверх снизу */
+    .podium-top1 { display: flex; justify-content: center; margin-bottom: 24px; }
+    .podium-top23 {
+      display: grid;
+      grid-template-columns: repeat(2, minmax(200px, 260px));
+      justify-content: center;
+      gap: 22px;
+      margin-bottom: 26px;
+    }
+    .podium-rest {
+      display: grid;
+      grid-template-columns: repeat(4, 1fr);
+      gap: 18px;
+    }
+
+    .res-card {
+      position: relative;
+      border-radius: 12px;
+      overflow: hidden;
+      background: #1a0d12;
+      box-shadow: 0 8px 24px rgba(0, 0, 0, 0.65);
+      transition: transform 0.25s ease;
+    }
+    .res-card:hover { transform: translateY(-4px); }
+
+    /* Размеры постеров: 1-е большое, 2-3 средние, с 4-го компактные */
+    .res-card.rank-1 { width: 100%; max-width: 310px; height: 410px; }
+    .res-card.rank-2, .res-card.rank-3 { height: 330px; }
+    .res-card.rank-other { height: 265px; }
+
+    .res-card img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      display: block;
+    }
+
+    /* Значок места в верхнем левом углу постера */
+    .place-tag {
+      position: absolute;
+      top: 10px;
+      left: 10px;
+      z-index: 3;
+      padding: 4px 10px;
+      border-radius: 999px;
+      font-size: 0.72rem;
+      font-weight: 800;
+      background: rgba(9, 6, 7, 0.82);
+      color: #f3ecee;
+      backdrop-filter: blur(4px);
+    }
+    .rank-1 .place-tag { background: #d4af37; color: #111; }
+    .rank-2 .place-tag { background: #c0c0c0; color: #111; }
+    .rank-3 .place-tag { background: #cd7f32; color: #111; }
+
+    /* Тень вверх (градиент) снизу постера с именем и процентами */
+    .res-overlay {
+      position: absolute;
+      inset: 0;
+      z-index: 2;
+      display: flex;
+      flex-direction: column;
+      justify-content: flex-end;
+      padding: 16px 14px 14px;
+      background: linear-gradient(
+        to top,
+        rgba(9, 6, 7, 0.96) 0%,
+        rgba(9, 6, 7, 0.72) 38%,
+        rgba(9, 6, 7, 0.0) 72%
+      );
+      text-align: left;
+    }
+
+    .res-name { font-weight: 800; color: #ffffff; line-height: 1.25; margin-bottom: 3px; text-shadow: 0 2px 6px #000; }
+    .rank-1 .res-name { font-size: 1.2rem; }
+    .rank-2 .res-name, .rank-3 .res-name { font-size: 1.02rem; }
+    .rank-other .res-name { font-size: 0.88rem; }
+
+    .res-stats { font-size: 0.78rem; font-weight: 700; color: #ff5c7a; margin-bottom: 6px; }
+    .bar-bg { width: 100%; height: 5px; background: rgba(255, 255, 255, 0.16); border-radius: 4px; overflow: hidden; }
+    .bar-fill { height: 100%; background: var(--crimson-bright); border-radius: 4px; }
+
+    /* Заглушка-интрига до 30 декабря */
+    .secret-box {
+      text-align: center;
+      padding: 36px 20px;
+      background: #1a0e12;
+      border: 1px dashed var(--crimson);
+      border-radius: 12px;
+    }
+    .secret-icon {
+      width: 56px;
+      height: 56px;
+      border-radius: 50%;
+      background: var(--burgundy);
+      border: 2px solid var(--crimson-bright);
+      color: #fff;
+      font-size: 1.5rem;
+      font-weight: 800;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      margin: 0 auto 14px;
+    }
+    .secret-box h3 { font-size: 1.15rem; margin-bottom: 6px; }
+    .secret-box p { color: var(--text-muted); font-size: 0.9rem; max-width: 480px; margin: 0 auto; }
+
+    @media (max-width: 820px) {
+      .podium-rest { grid-template-columns: repeat(2, 1fr); }
+      .podium-top23 { grid-template-columns: 1fr; }
+    }
+  </style>
+</head>
+<body>
+
+  <header>
+    <div class="container nav-inner">
+      <a href="index.html" class="logo">REWKA <span>//</span> РЭВКА</a>
+      <a href="index.html" class="btn-back">← На главную</a>
+    </div>
+  </header>
+
+  <div class="container">
+    <div class="page-head">
+      <span class="badge">Итоги — 30 декабря 2026 (23:59)</span>
+      <h1>Опрос «Тёмный демон 2026»</h1>
+      <p>Большое голосование фандома от команды «Рэвка» к 292 главе манги. Нажимай на вкладки категорий ниже!</p>
+    </div>
+
+    <div class="vote-banner">
+      <div>
+        <h3>Приём голосов открыт до 30.12.2026 (23:59)</h3>
+        <p>Все персонажи, обложки, арки и вопросы по аниме-адаптации ждут твоего голоса!</p>
+      </div>
+      <a href="https://docs.google.com/forms/d/e/1FAIpQLSfR6HiNrKECqBlGLaBtaGt1SAGogS4a794W0KNAGTZhICnWWg/viewform?usp=dialog" target="_blank" class="btn">Пройти опрос</a>
+    </div>
+
+    <!-- РАЗДЕЛ 1: МАНГА -->
+    <h2 class="sec-title">Раздел 1. Манга «Тёмный демон»</h2>
+
+    <div class="tabs-wrap">
+      <button type="button" class="poll-tab active" onclick="openMangaCat('fav_oni', this)">Любимый Они (35)</button>
+      <button type="button" class="poll-tab" onclick="openMangaCat('unfav_oni', this)">Нелюбимый Они (35)</button>
+      <button type="button" class="poll-tab" onclick="openMangaCat('fav_momo', this)">Любимый Момотаро (40)</button>
+      <button type="button" class="poll-tab" onclick="openMangaCat('unfav_momo', this)">Нелюбимый Момотаро (40)</button>
+      <button type="button" class="poll-tab" onclick="openMangaCat('covers', this)">Лучшая обложка (1–31)</button>
+      <button type="button" class="poll-tab" onclick="openMangaCat('arcs', this)">Лучшая арка (12)</button>
+      <button type="button" class="poll-tab" onclick="openMangaCat('side', this)">На чьей вы стороне?</button>
+      <button type="button" class="poll-tab" onclick="openMangaCat('kishin', this)">Лучшее Дитя Кишина</button>
+      <button type="button" class="poll-tab" onclick="openMangaCat('spinoff', this)">Следите ли за спин-оффом?</button>
+      <button type="button" class="poll-tab" onclick="openMangaCat('experience', this)">Как давно читаете?</button>
+      <button type="button" class="poll-tab" onclick="openMangaCat('story_pct', this)">Сколько % истории рассказали?</button>
+      <button type="button" class="poll-tab" onclick="openMangaCat('rating', this)">Оценка тайтла (1–10)</button>
+      <button type="button" class="poll-tab" onclick="openMangaCat('quotes', this)">Ответы читателей</button>
+    </div>
+
+    <div class="results-board">
+      <div class="board-header">
+        <span>НОМИНАЦИЯ // МАНГА TOUGEN ANKI</span>
+        <h2 id="manga-cat-title">Любимый Они</h2>
+      </div>
+      <div id="manga-results-list"></div>
+    </div>
+
+    <!-- РАЗДЕЛ 2: АНИМЕ -->
+    <h2 class="sec-title">Раздел 2. Аниме-адаптация</h2>
+
+    <div class="results-board" style="margin-bottom:22px; padding:22px 28px;">
+      <div class="board-header" style="margin-bottom:16px; padding-bottom:12px;">
+        <span>ОБЩИЙ ВОПРОС РАЗДЕЛА</span>
+        <h2 style="font-size:1.25rem;">Смотрите ли вы аниме-адаптацию? (Да / Нет)</h2>
+      </div>
+      <div id="anime-watch-list"></div>
+    </div>
+
+    <div class="tabs-wrap">
+      <button type="button" class="poll-tab anime-tab active" onclick="openAnimeCat('s1_track', this)">1 сезон: Лучший трек (OP/ED)</button>
+      <button type="button" class="poll-tab anime-tab" onclick="openAnimeCat('s1_visual', this)">1 сезон: Лучший видеоряд (OP/ED)</button>
+      <button type="button" class="poll-tab anime-tab" onclick="openAnimeCat('s2_track', this)">2 сезон: Лучший трек (OP/ED)</button>
+      <button type="button" class="poll-tab anime-tab" onclick="openAnimeCat('s2_visual', this)">2 сезон: Лучший видеоряд (OP/ED)</button>
+    </div>
+
+    <div class="results-board" style="margin-bottom:80px;">
+      <div class="board-header">
+        <span>НОМИНАЦИЯ // АНИМЕ OP & ED</span>
+        <h2 id="anime-cat-title">1 сезон: Лучший трек (Опенинг / Эндинг)</h2>
+      </div>
+      <div id="anime-results-list"></div>
+    </div>
+  </div>
+
+  <script>
+    const showResults = false;
+
+    const oniCharacters = [
+      "1. Шики Ичиносе", "2. Хомаре Бёбугаура", "3. Икари Яороши", "4. Джин Кугасаки", "5. Джуджи Юсурубе",
+      "6. Рокуро Кирияма", "7. Куина Сазанами", "8. Каджи Тэнма", "9. Якена Коутаро", "10. Найто Мудано",
+      "11. Хагуре Некосаки", "12. Юу Иннами", "13. Директор", "14. Кея Ойранзака", "15. Масуми Едогава",
+      "16. Каору Намикидо", "17. Шоута", "18. Рэй Хидака", "19. Ури Торикай", "20. Го Тодомски",
+      "21. Мие Умицуки", "22. Шиничи Фува", "23. Кетаро Отохара", "24. Хаяте Тодороки", "25. Мисаки Какой",
+      "26. Каори", "27. Хироши", "28. Акари Хирунума", "29. Тайга Нагири", "30. Шион Кучимори",
+      "31. Субару Йорозу", "32. Кагэеси Райден", "33. Сумирэ Бёбугаура", "34. Эмма", "35. Мэй"
+    ].map((name, i) => ({ name, percent: 0, votes: "0 гол.", img: `images/oni_${i + 1}.jpg` }));
+
+    const momoCharacters = [
+      "1. Самидаре Момоя", "2. Хаятэ Момоидо", "3. Цубакири Момомия", "4. Ёмоги Момокуса", "5. Цукуёми Момока",
+      "6. Осукэ Момокадо", "7. Шинья Момоива", "8. Абуми Момохики", "9. Манака Момобэ", "10. Цуёси Ичиносе",
+      "11. Микадо Момодера", "12. Кумо Момота", "13. Шинги Момояси", "14. Юри Момоваки", "15. Ёичи Момокида",
+      "16. Сэнрицу Момо", "17. Ичиро Момокадзи", "18. Того Момораги", "19. Сюкё Момотати", "20. Нацуки Тосуи",
+      "21. Сайсэки Момочи", "22. Кокурё Момосака", "23. Джубэй Момобами", "24. Катакура Момогакуин", "25. Наганума Момохая",
+      "26. Мэдзиро Момоки", "27. Кусаби Момура", "28. Хару Тодзё", "29. Хакуба Тоин", "30. Куроба Тоин",
+      "31. Тэру Момосуми", "32. Матой Момома", "33. Шиничи Момоноки", "34. Синдзи Момоноки", "35. Хизуми Момоцуги",
+      "36. Гин Момокане", "37. Уке Момогива", "38. Татара Момотани", "39. Тэнши Момогашира", "40. Кендзи Момосиба"
+    ].map((name, i) => ({ name, percent: 0, votes: "0 гол.", img: `images/momo_${i + 1}.jpg` }));
+    // 31 ОБЛОЖКА ТОМОВ (images/vol_1.jpg ... images/vol_31.jpg)
+    const volumeCovers = Array.from({ length: 31 }, (_, i) => ({
+      name: `Обложка тома №${i + 1}`,
+      percent: 0,
+      votes: "0 гол.",
+      img: `images/vol_${i + 1}.jpg`
+    }));
+
+    // 12 СЮЖЕТНЫХ АРОК (images/arc_1.jpg ... images/arc_12.jpg)
+    const storyArcs = [
+      "Вступительная арка", "Арка «Академия Ракшаса»", "Арка Киото", "Арка Неримы",
+      "Арка «Тренировка на Снежной горе»", "Арка «Водопад Кэгон»", "Арка Кокэйси", "Арка Мацумото",
+      "Арка Микадо", "Арка Тоосу", "Арка Сакурадзимы", "Арка Коти"
+    ].map((name, i) => ({ name, percent: 0, votes: "0 гол.", img: `images/arc_${i + 1}.jpg` }));
+
+    const mangaResults = {
+      fav_oni: {
+        title: "Любимый Они",
+        isTestPreview: false,
+        items: [
+          { name: "15. Масуми Едогава", percent: 62.7, votes: "37 гол.", img: "images/oni_15.jpg" },
+          { name: "10. Найто Мудано", percent: 50.8, votes: "30 гол.", img: "images/oni_10.jpg" },
+          { name: "14. Кея Ойранзака", percent: 49.2, votes: "29 гол.", img: "images/oni_14.jpg" },
+          { name: "4. Джин Кугасаки", percent: 47.5, votes: "28 гол.", img: "images/oni_4.jpg" },
+          { name: "1. Шики Ичиносе", percent: 37.3, votes: "22 гол.", img: "images/oni_1.jpg" },
+          { name: "11. Хагуре Некосаки", percent: 28.8, votes: "17 гол.", img: "images/oni_11.jpg" },
+          { name: "12. Юу Иннами", percent: 27.1, votes: "16 гол.", img: "images/oni_12.jpg" },
+          { name: "16. Каору Намикидо", percent: 27.1, votes: "16 гол.", img: "images/oni_16.jpg" },
+          { name: "18. Рэй Хидака", percent: 27.1, votes: "16 гол.", img: "images/oni_18.jpg" },
+          { name: "19. Ури Торикай", percent: 27.1, votes: "16 гол.", img: "images/oni_19.jpg" },
+          { name: "24. Хаяте Тодороки", percent: 27.1, votes: "16 гол.", img: "images/oni_24.jpg" },
+          { name: "30. Шион Кучимори", percent: 25.4, votes: "15 гол.", img: "images/oni_30.jpg" },
+          { name: "32. Кагэеси Райден", percent: 23.7, votes: "14 гол.", img: "images/oni_32.jpg" },
+          { name: "3. Икари Яороши", percent: 18.6, votes: "11 гол.", img: "images/oni_3.jpg" },
+          { name: "2. Хомаре Бёбугаура", percent: 16.9, votes: "10 гол.", img: "images/oni_2.jpg" },
+          { name: "13. Директор", percent: 16.9, votes: "10 гол.", img: "images/oni_13.jpg" },
+          { name: "29. Тайга Нагири", percent: 16.9, votes: "10 гол.", img: "images/oni_29.jpg" },
+          { name: "31. Субару Йорозу", percent: 16.9, votes: "10 гол.", img: "images/oni_31.jpg" },
+          { name: "35. Мэй", percent: 15.3, votes: "9 гол.", img: "images/oni_35.jpg" },
+          { name: "8. Каджи Тэнма", percent: 13.6, votes: "8 гол.", img: "images/oni_8.jpg" },
+          { name: "20. Го Тодомски", percent: 13.6, votes: "8 гол.", img: "images/oni_20.jpg" },
+          { name: "6. Рокуро Кирияма", percent: 11.9, votes: "7 гол.", img: "images/oni_6.jpg" },
+          { name: "21. Мие Умицуки", percent: 11.9, votes: "7 гол.", img: "images/oni_21.jpg" },
+          { name: "22. Шиничи Фува", percent: 11.9, votes: "7 гол.", img: "images/oni_22.jpg" },
+          { name: "28. Акари Хирунума", percent: 11.9, votes: "7 гол.", img: "images/oni_28.jpg" },
+          { name: "33. Сумирэ Бёбугаура", percent: 11.9, votes: "7 гол.", img: "images/oni_33.jpg" },
+          { name: "5. Джуджи Юсурубе", percent: 10.2, votes: "6 гол.", img: "images/oni_5.jpg" },
+          { name: "23. Кетаро Отохара", percent: 10.2, votes: "6 гол.", img: "images/oni_23.jpg" },
+          { name: "7. Куина Сазанами", percent: 6.8, votes: "4 гол.", img: "images/oni_7.jpg" },
+          { name: "34. Эмма", percent: 6.8, votes: "4 гол.", img: "images/oni_34.jpg" },
+          { name: "26. Каори", percent: 5.1, votes: "3 гол.", img: "images/oni_26.jpg" },
+          { name: "27. Хироши", percent: 5.1, votes: "3 гол.", img: "images/oni_27.jpg" },
+          { name: "9. Якена Коутаро", percent: 3.4, votes: "2 гол.", img: "images/oni_9.jpg" },
+          { name: "17. Шоута", percent: 1.7, votes: "1 гол.", img: "images/oni_17.jpg" }
+        ]
+      },
+      unfav_oni:  { title: "Нелюбимый Они (все 35 персонажей)", items: JSON.parse(JSON.stringify(oniCharacters)) },
+      fav_momo:   { title: "Любимый Момотаро (все 40 персонажей)", items: JSON.parse(JSON.stringify(momoCharacters)) },
+      unfav_momo: { title: "Нелюбимый Момотаро (все 40 персонажей)", items: JSON.parse(JSON.stringify(momoCharacters)) },
+      covers:     { title: "Лучшая обложка тома (1–31)", items: volumeCovers },
+      arcs:       { title: "Лучшая сюжетная арка", items: storyArcs },
+      side: {
+        title: "На чьей вы стороне?",
+        items: [
+          { name: "Они", percent: 0, votes: "0 гол.", img: "images/side_oni.jpg" },
+          { name: "Момотаро", percent: 0, votes: "0 гол.", img: "images/side_momo.jpg" },
+          { name: "Люди", percent: 0, votes: "0 гол.", img: "images/side_humans.jpg" },
+          { name: "Все нравятся", percent: 0, votes: "0 гол.", img: "images/side_all.jpg" },
+          { name: "Ни за кого", percent: 0, votes: "0 гол.", img: "images/side_none.jpg" }
+        ]
+      },
+      kishin: {
+        title: "Лучшее Дитя Кишина",
+        items: [
+          { name: "Шики Ичиносе", percent: 0, votes: "0 гол.", img: "images/oni_1.jpg" },
+          { name: "Хаятэ Тодороки", percent: 0, votes: "0 гол.", img: "images/oni_24.jpg" },
+          { name: "Кагэеси Райден", percent: 0, votes: "0 гол.", img: "images/oni_32.jpg" },
+          { name: "Рэй Хидака", percent: 0, votes: "0 гол.", img: "images/oni_18.jpg" }
+        ]
+      },
+      spinoff: {
+        title: "Следите ли за спин-оффом «Рапсодия луны и сакуры»?",
+        items: [
+          { name: "Да", percent: 0, votes: "0 гол.", img: "images/gaiden.jpg" },
+          { name: "Нет", percent: 0, votes: "0 гол.", img: "images/tougen.jpg" },
+          { name: "Не знал(а), что такое есть", percent: 0, votes: "0 гол.", img: "images/tougen.jpg" }
+        ]
+      },
+      experience: {
+        title: "Как давно читаете мангу?",
+        items: [
+          { name: "< 6 месяцев", percent: 0, votes: "0 гол.", img: "images/tougen.jpg" },
+          { name: "6–12 месяцев", percent: 0, votes: "0 гол.", img: "images/tougen.jpg" },
+          { name: "1–2 года", percent: 0, votes: "0 гол.", img: "images/tougen.jpg" },
+          { name: "3 года", percent: 0, votes: "0 гол.", img: "images/tougen.jpg" },
+          { name: "4 года", percent: 0, votes: "0 гол.", img: "images/tougen.jpg" },
+          { name: "5 лет", percent: 0, votes: "0 гол.", img: "images/tougen.jpg" },
+          { name: "6 лет", percent: 0, votes: "0 гол.", img: "images/tougen.jpg" }
+        ]
+      },
+      story_pct: {
+        title: "Сколько процентов от всей истории нам уже рассказали в манге?",
+        items: [
+          { name: "50%", percent: 0, votes: "0 гол.", img: "images/tougen.jpg" },
+          { name: "60–70%", percent: 0, votes: "0 гол.", img: "images/tougen.jpg" },
+          { name: "30–40%", percent: 0, votes: "0 гол.", img: "images/tougen.jpg" },
+          { name: "80–90%", percent: 0, votes: "0 гол.", img: "images/tougen.jpg" },
+          { name: "< 20%", percent: 0, votes: "0 гол.", img: "images/tougen.jpg" }
+        ]
+      },
+      rating: {
+        title: "Средняя личная оценка тайтла от читателей (из 10)",
+        items: [
+          { name: "10 из 10", percent: 0, votes: "0 гол.", img: "images/tougen.jpg" },
+          { name: "9 из 10", percent: 0, votes: "0 гол.", img: "images/tougen.jpg" },
+          { name: "8 из 10", percent: 0, votes: "0 гол.", img: "images/tougen.jpg" }
+        ]
+      },
+      quotes: {
+        title: "Самые интересные развёрнутые ответы читателей",
+        isQuotes: true,
+        items: [
+          { q: "Любимый дуэт или трио", a: "Здесь 30 декабря опубликуем самые популярные дуэты и трио из ответов." },
+          { q: "Изменилось ли мнение о ком-то из героев?", a: "Здесь появятся самые интересные истории о смене отношения к Они или Момотаро." },
+          { q: "Момент в манге, который удивил больше всего", a: "Подборка неожиданных поворотов, которые чаще всего отмечали читатели." },
+          { q: "Любимый каноничный факт или хэдканон", a: "Лучшие факты и хэдканоны от участников фандома." }
+        ]
+      }
+    };
+
+    const animeWatchData = [
+      { name: "Да, смотрю аниме", percent: 0, votes: "0 гол.", img: "images/tougen.jpg" },
+      { name: "Нет, читаю только мангу", percent: 0, votes: "0 гол.", img: "images/tougen.jpg" }
+    ];
+
+    const animeResults = {
+      s1_track:  { title: "1 сезон: Лучший трек (OP / ED)", items: [ { name: "Опенинг 1 сезона", percent: 0, votes: "0 гол.", img: "images/s1_op.jpg" }, { name: "Эндинг 1 сезона", percent: 0, votes: "0 гол.", img: "images/s1_ed.jpg" } ] },
+      s1_visual: { title: "1 сезон: Лучший видеоряд (OP / ED)", items: [ { name: "Видеоряд OP 1 сезона", percent: 0, votes: "0 гол.", img: "images/s1_op.jpg" }, { name: "Видеоряд ED 1 сезона", percent: 0, votes: "0 гол.", img: "images/s1_ed.jpg" } ] },
+      s2_track:  { title: "2 сезон: Лучший трек (OP / ED)", items: [ { name: "Опенинг 2 сезона", percent: 0, votes: "0 гол.", img: "images/s2_op.jpg" }, { name: "Эндинг 2 сезона", percent: 0, votes: "0 гол.", img: "images/s2_ed.jpg" } ] },
+      s2_visual: { title: "2 сезон: Лучший видеоряд (OP / ED)", items: [ { name: "Видеоряд OP 2 сезона", percent: 0, votes: "0 гол.", img: "images/s2_op.jpg" }, { name: "Видеоряд ED 2 сезона", percent: 0, votes: "0 гол.", img: "images/s2_ed.jpg" } ] }
+    };
+        function buildCardHtml(item, place) {
+      const rankCls = place === 1 ? 'rank-1' : (place === 2 ? 'rank-2' : (place === 3 ? 'rank-3' : 'rank-other'));
+      const cleanName = item.name.replace(/^\d+\.\s*/, '');
+      const fallbackUrl = `https://placehold.co{place}`;
+      const imgSrc = item.img || fallbackUrl;
+      return `
+        <div class="res-card ${rankCls}">
+          <span class="place-tag">#${place} место</span>
+          <img src="${imgSrc}" onerror="this.src='${fallbackUrl}'" alt="${cleanName}">
+          <div class="res-overlay">
+            <div class="res-name">${cleanName}</div>
+            <div class="res-stats">${item.percent}% (${item.votes})</div>
+            <div class="bar-bg"><div class="bar-fill" style="width:${item.percent}%"></div></div>
+          </div>
+        </div>
+      `;
+    }
+
+    function renderBars(containerId, items, isQuotes = false, forceShow = false) {
+      const el = document.getElementById(containerId);
+
+if (!showResults && !forceShow) {
+        el.innerHTML = `
+          <div class="secret-box">
+            <div class="secret-icon">?</div>
+            <h3>Итоги засекречены до 30 декабря (23:59)</h3>
+            <p>Сейчас идёт приём голосов, поэтому имена лидеров и проценты скрыты, чтобы сохранить интригу до самого финала!</p>
+          </div>
+        `;
+        return;
+      }
+
+      if (isQuotes) {
+        el.innerHTML = `<div class="quotes-grid">` + items.map(q => `
+          <div class="quote-card"><h4>${q.q}</h4><p>${q.a}</p></div>
+        `).join('') + `</div>`;
+        return;
+      }
+
+      const sorted = [...items].sort((a, b) => b.percent - a.percent);
+
+      let html = '';
+      if (sorted[0]) html += `<div class="podium-top1">${buildCardHtml(sorted[0], 1)}</div>`;
+      if (sorted.length > 1) {
+        html += `<div class="podium-top23">`;
+        if (sorted[1]) html += buildCardHtml(sorted[1], 2);
+        if (sorted[2]) html += buildCardHtml(sorted[2], 3);
+        html += `</div>`;
+      }
+      if (sorted.length > 3) {
+        html += `<div class="podium-rest">`;
+        for (let i = 3; i < sorted.length; i++) {
+          html += buildCardHtml(sorted[i], i + 1);
+        }
+        html += `</div>`;
+      }
+      el.innerHTML = html;
+    }
+
+    function openMangaCat(key, btn) {
+      document.querySelectorAll('.poll-tab:not(.anime-tab)').forEach(t => t.classList.remove('active'));
+      if (btn) btn.classList.add('active');
+      const data = mangaResults[key];
+      document.getElementById('manga-cat-title').textContent = data.title;
+      renderBars('manga-results-list', data.items, data.isQuotes, data.isTestPreview);
+    }
+
+    function openAnimeCat(key, btn) {
+      document.querySelectorAll('.anime-tab').forEach(t => t.classList.remove('active'));
+      if (btn) btn.classList.add('active');
+      const data = animeResults[key];
+      document.getElementById('anime-cat-title').textContent = data.title;
+      renderBars('anime-results-list', data.items, false);
+    }
+
+    openMangaCat('fav_oni');
+    renderBars('anime-watch-list', animeWatchData, false);
+    openAnimeCat('s1_track');
+  </script>
+</body>
+</html>

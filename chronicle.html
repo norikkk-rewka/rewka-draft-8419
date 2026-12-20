@@ -1,0 +1,260 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Летопись команды — REWKA | РЭВКА</title>
+  <link rel="preconnect" href="https://googleapis.com">
+  <link rel="preconnect" href="https://gstatic.com" crossorigin>
+  <link href="https://googleapis.com" rel="stylesheet">
+  <style>
+    :root {
+      --bg-dark: #090607;
+      --bg-card: #140b0e;
+      --burgundy: #4a0d19;
+      --crimson: #9e162e;
+      --crimson-bright: #d91e3e;
+      --text-main: #f3ecee;
+      --text-muted: #a8999e;
+      --border-color: rgba(158, 22, 46, 0.35);
+    }
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+    body {
+      background-color: var(--bg-dark);
+      background-image: radial-gradient(circle at 50% 10%, rgba(74, 13, 25, 0.35) 0%, transparent 55%);
+      color: var(--text-main);
+      font-family: 'Montserrat', sans-serif;
+      line-height: 1.6;
+    }
+    a { color: inherit; text-decoration: none; }
+    .container { max-width: 1000px; margin: 0 auto; padding: 0 20px; }
+
+    header {
+      position: fixed; top: 0; width: 100%; z-index: 100;
+      background: rgba(9, 6, 7, 0.92); backdrop-filter: blur(10px);
+      border-bottom: 1px solid var(--border-color);
+    }
+    .nav-inner { display: flex; justify-content: space-between; align-items: center; height: 66px; }
+    .logo { font-weight: 800; font-size: 1.1rem; text-transform: uppercase; }
+    .logo span { color: var(--crimson-bright); }
+    .btn-back {
+      border: 1px solid var(--crimson-bright); padding: 8px 16px; border-radius: 6px;
+      font-size: 0.85rem; font-weight: 700; transition: 0.2s;
+    }
+    .btn-back:hover { background: var(--crimson); }
+
+    .page-head { padding: 115px 0 32px; text-align: center; }
+    .badge {
+      display: inline-block; background: var(--crimson); color: #fff;
+      font-size: 0.74rem; font-weight: 700; text-transform: uppercase;
+      letter-spacing: 1.2px; padding: 5px 14px; border-radius: 4px; margin-bottom: 12px;
+    }
+    .page-head h1 { font-size: clamp(2rem, 4vw, 3rem); text-transform: uppercase; margin-bottom: 10px; }
+    .page-head p { color: var(--text-muted); max-width: 640px; margin: 0 auto; }
+
+    /* Фильтры по годам */
+    .year-filters {
+      display: flex; justify-content: center; flex-wrap: wrap;
+      gap: 10px; margin-bottom: 45px;
+    }
+    .y-btn {
+      background: var(--bg-card); border: 1px solid var(--border-color); color: var(--text-main);
+      padding: 9px 20px; border-radius: 999px; font-weight: 700; font-size: 0.84rem;
+      cursor: pointer; transition: 0.2s; font-family: inherit;
+    }
+    .y-btn.active, .y-btn:hover {
+      background: var(--crimson); border-color: var(--crimson-bright);
+      box-shadow: 0 4px 14px rgba(217, 30, 62, 0.35);
+    }
+
+    /* Вертикальная летопись (таймлайн) */
+    .timeline {
+      position: relative;
+      padding: 10px 0 90px;
+    }
+    .timeline::before {
+      content: "";
+      position: absolute;
+      left: 50%;
+      top: 0;
+      bottom: 40px;
+      width: 3px;
+      background: linear-gradient(180deg, var(--crimson-bright), var(--burgundy), transparent);
+      transform: translateX(-50%);
+    }
+
+    .tl-item {
+      position: relative;
+      width: 50%;
+      padding: 0 36px 38px;
+      opacity: 0;
+      transform: translateY(25px);
+      transition: opacity 0.6s ease, transform 0.6s ease;
+    }
+    .tl-item.visible { opacity: 1; transform: translateY(0); }
+
+    .tl-item:nth-child(odd) { left: 0; text-align: right; }
+    .tl-item:nth-child(even) { left: 50%; text-align: left; }
+
+    .tl-dot {
+      position: absolute;
+      top: 18px;
+      width: 16px;
+      height: 16px;
+      border-radius: 50%;
+      background: var(--crimson-bright);
+      border: 3px solid var(--bg-dark);
+      box-shadow: 0 0 12px var(--crimson-bright);
+      z-index: 2;
+    }
+    .tl-item:nth-child(odd) .tl-dot { right: -8px; }
+    .tl-item:nth-child(even) .tl-dot { left: -8px; }
+
+    .tl-card {
+      background: var(--bg-card);
+      border: 1px solid var(--border-color);
+      border-radius: 14px;
+      padding: 20px 22px;
+      transition: 0.25s;
+    }
+    .tl-card:hover {
+      border-color: var(--crimson-bright);
+      box-shadow: 0 8px 24px rgba(158, 22, 46, 0.22);
+    }
+    .tl-date {
+      display: inline-block;
+      font-size: 0.75rem;
+      font-weight: 800;
+      color: var(--crimson-bright);
+      text-transform: uppercase;
+      letter-spacing: 0.8px;
+      margin-bottom: 6px;
+    }
+    .tl-card h3 { font-size: 1.15rem; margin-bottom: 8px; }
+    .tl-card p { font-size: 0.9rem; color: var(--text-muted); }
+    .tl-img {
+      width: 100%;
+      max-height: 200px;
+      object-fit: cover;
+      border-radius: 8px;
+      margin-top: 14px;
+      border: 1px solid rgba(255, 255, 255, 0.08);
+      display: block;
+    }
+
+    @media (max-width: 760px) {
+      .timeline::before { left: 20px; }
+      .tl-item { width: 100%; left: 0 !important; padding: 0 0 30px 48px; text-align: left !important; }
+      .tl-item .tl-dot { left: 12px !important; right: auto !important; }
+    }
+  </style>
+</head>
+<body>
+
+  <header>
+    <div class="container nav-inner">
+      <a href="index.html" class="logo">REWKA <span>//</span> РЭВКА</a>
+      <a href="index.html" class="btn-back">← На главную</a>
+    </div>
+  </header>
+
+  <div class="container">
+    <div class="page-head">
+      <span class="badge">История пути // Всё просто и легко</span>
+      <h1>Летопись команды «Рэвка»</h1>
+      <p>Главные даты, первые релизы, круглые цифры подписчиков и важные события нашего фандома.</p>
+    </div>
+
+    <div class="year-filters">
+      <button type="button" class="y-btn active" onclick="filterYear('all', this)">Все годы</button>
+      <button type="button" class="y-btn" onclick="filterYear('2024', this)">2024 год</button>
+      <button type="button" class="y-btn" onclick="filterYear('2025', this)">2025 год</button>
+      <button type="button" class="y-btn" onclick="filterYear('2026', this)">2026 год</button>
+    </div>
+
+    <div class="timeline" id="timeline">
+      <!-- Событие 1 -->
+      <div class="tl-item" data-year="2024">
+        <div class="tl-dot"></div>
+        <div class="tl-card">
+          <span class="tl-date">Дата запуска // 2024</span>
+          <h3>Рождение команды «Рэвка»</h3>
+          <p>Создание канала @rewka_ru, выбор девиза «Всё просто и легко» и первые шаги в переводе манги.</p>
+        </div>
+      </div>
+
+      <!-- Событие 2 -->
+      <div class="tl-item" data-year="2024">
+        <div class="tl-dot"></div>
+        <div class="tl-card">
+          <span class="tl-date">Первый крупный проект // 2024</span>
+          <h3>Старт работы над «Тёмным демоном»</h3>
+          <p>Команда берётся за Tougen Anki и открывает отдельный уютный канал для фанатов серии — @tougen_anki_ru.</p>
+          <img class="tl-img" src="images/tougen.jpg" onerror="this.style.display='none'" alt="Тёмный демон">
+        </div>
+      </div>
+
+      <!-- Событие 3 -->
+      <div class="tl-item" data-year="2025">
+        <div class="tl-dot"></div>
+        <div class="tl-card">
+          <span class="tl-date">Расширение состава // 2025</span>
+          <h3>Сборка основного состава: Рэв, Молли, Норик, Ями и Грэйс</h3>
+          <p>Команда укрепляется, берёт в работу новые онгоинги и ваншоты, а темп выхода глав становится стабильным.</p>
+        </div>
+      </div>
+
+      <!-- Событие 4 -->
+      <div class="tl-item" data-year="2025">
+        <div class="tl-dot"></div>
+        <div class="tl-card">
+          <span class="tl-date">Фандомные интерактивы // 2025</span>
+          <h3>Запуск фирменных бинго, карточек и статей</h3>
+          <p>Появляются шаблоны бинго Они и Момотаро, разборы персонажей как мифологических богов и пересказы арок.</p>
+        </div>
+      </div>
+
+      <!-- Событие 5 -->
+      <div class="tl-item" data-year="2026">
+        <div class="tl-dot"></div>
+        <div class="tl-card">
+          <span class="tl-date">Декабрь 2026</span>
+          <h3>14 тайтлов, большой опрос 2026 и запуск портала</h3>
+          <p>В портфеле команды уже 14 проектов (включая новинку «Ватц»), запущено большое голосование «Тёмный демон 2026» и собственный сайт команды.</p>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <script>
+    // Плавное появление карточек при прокрутке
+    function revealTimeline() {
+      document.querySelectorAll('.tl-item').forEach(item => {
+        if (item.style.display === 'none') return;
+        const rect = item.getBoundingClientRect();
+        if (rect.top < window.innerHeight - 60) {
+          item.classList.add('visible');
+        }
+      });
+    }
+
+    // Фильтрация по годам
+    function filterYear(year, btn) {
+      document.querySelectorAll('.y-btn').forEach(b => b.classList.remove('active'));
+      if (btn) btn.classList.add('active');
+
+      document.querySelectorAll('.tl-item').forEach(item => {
+        if (year === 'all' || item.dataset.year === year) {
+          item.style.display = 'block';
+        } else {
+          item.style.display = 'none';
+        }
+      });
+      revealTimeline();
+    }
+
+    window.addEventListener('scroll', revealTimeline);
+    window.addEventListener('DOMContentLoaded', revealTimeline);
+  </script>
+</body>
+</html>

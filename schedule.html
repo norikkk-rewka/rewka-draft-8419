@@ -1,0 +1,453 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Расписание выхода глав — REWKA | РЭВКА</title>
+  <link rel="preconnect" href="https://googleapis.com">
+  <link rel="preconnect" href="https://gstatic.com" crossorigin>
+  <link href="https://googleapis.com" rel="stylesheet">
+  <style>
+    :root {
+      --bg-dark: #090607;
+      --bg-cell: #130d10;
+      --bg-cell-hover: #1b1116;
+      --crimson: #9e162e;
+      --crimson-bright: #d91e3e;
+      --text-main: #f3ecee;
+      --text-muted: #9c8e93;
+      --border-color: rgba(255, 255, 255, 0.08);
+    }
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+    body {
+      background-color: var(--bg-dark);
+      background-image: radial-gradient(circle at 20% 10%, rgba(74, 13, 25, 0.3) 0%, transparent 45%);
+      color: var(--text-main);
+      font-family: 'Montserrat', sans-serif;
+      line-height: 1.5;
+    }
+    a { color: inherit; text-decoration: none; }
+    .container { max-width: 1240px; margin: 0 auto; padding: 0 20px; }
+
+    header {
+      position: fixed; top: 0; width: 100%; z-index: 100;
+      background: rgba(9, 6, 7, 0.92); backdrop-filter: blur(10px);
+      border-bottom: 1px solid rgba(158, 22, 46, 0.35);
+    }
+    .nav-inner { display: flex; justify-content: space-between; align-items: center; height: 66px; }
+    .logo { font-weight: 800; font-size: 1.1rem; text-transform: uppercase; }
+    .logo span { color: var(--crimson-bright); }
+    .btn-back {
+      border: 1px solid var(--crimson-bright); padding: 8px 16px; border-radius: 6px;
+      font-size: 0.85rem; font-weight: 700; transition: 0.2s;
+    }
+    .btn-back:hover { background: var(--crimson); }
+
+    .page-head { padding: 105px 0 24px; }
+    .page-head h1 { font-size: clamp(1.8rem, 3.5vw, 2.6rem); text-transform: uppercase; margin-bottom: 6px; }
+    .page-head p { color: var(--text-muted); font-size: 0.92rem; }
+
+    /* Верхняя панель управления месяцем в стиле референса */
+    .cal-toolbar {
+      display: flex; flex-wrap: wrap; justify-content: space-between; align-items: center;
+      gap: 16px; background: #140d10; border: 1px solid var(--border-color);
+      padding: 14px 20px; border-radius: 12px; margin-bottom: 16px;
+    }
+    .toolbar-note { font-size: 0.8rem; color: var(--text-muted); }
+    .toolbar-note strong { color: var(--text-main); display: block; font-size: 0.85rem; }
+
+    .month-nav { display: flex; align-items: center; gap: 18px; }
+    .month-nav h2 { font-size: 1.25rem; font-weight: 800; text-transform: uppercase; min-width: 170px; text-align: center; }
+    .nav-circle {
+      width: 34px; height: 34px; border-radius: 50%; background: #1f1419;
+      border: 1px solid rgba(255, 255, 255, 0.14); color: #fff; font-weight: 700;
+      cursor: pointer; transition: 0.2s; display: flex; align-items: center; justify-content: center;
+    }
+    .nav-circle:hover { background: var(--crimson); border-color: var(--crimson-bright); }
+
+    .time-pill {
+      background: #1f1419; border: 1px solid rgba(158, 22, 46, 0.5);
+      padding: 7px 14px; border-radius: 8px; font-size: 0.82rem; font-weight: 700; color: #f3ecee;
+    }
+
+    /* Сетка дней недели и ячеек календаря */
+    .cal-grid-wrap { overflow-x: auto; padding-bottom: 12px; }
+    .cal-weekdays, .cal-days {
+      display: grid; grid-template-columns: repeat(7, minmax(150px, 1fr)); gap: 8px;
+    }
+    .cal-weekdays { margin-bottom: 8px; }
+    .cal-weekdays div {
+      background: #140d10; border: 1px solid var(--border-color); border-radius: 8px;
+      padding: 9px; text-align: center; font-size: 0.76rem; font-weight: 800;
+      text-transform: uppercase; color: var(--text-muted); letter-spacing: 0.5px;
+    }
+
+    .day-box {
+      background: var(--bg-cell); border: 1px solid var(--border-color);
+      border-radius: 10px; min-height: 138px; padding: 10px;
+      display: flex; flex-direction: column; justify-content: space-between;
+      transition: 0.2s; position: relative;
+    }
+    .day-box:hover { background: var(--bg-cell-hover); border-color: rgba(255, 255, 255, 0.18); }
+    .day-box.other-month { opacity: 0.35; }
+    /* Подсветка сегодняшнего дня как на скриншоте */
+    .day-box.today {
+      border: 2px solid var(--crimson-bright);
+      background: linear-gradient(160deg, rgba(158, 22, 46, 0.22), #130d10 70%);
+      box-shadow: 0 0 18px rgba(217, 30, 62, 0.25);
+    }
+
+    .day-num {
+      text-align: right; font-size: 0.85rem; font-weight: 800;
+      color: var(--text-muted); margin-bottom: 8px;
+    }
+    .day-box.today .day-num { color: #ff6b86; }
+
+    /* Мини-карточки тайтлов внутри дня */
+    .events-stack { display: flex; flex-direction: column; gap: 6px; }
+    .mini-ev {
+      display: flex; align-items: center; gap: 8px;
+      background: #1d1418; border: 1px solid rgba(255, 255, 255, 0.08);
+      border-radius: 7px; padding: 5px 6px; cursor: pointer; transition: 0.2s;
+    }
+    .mini-ev:hover { border-color: var(--crimson-bright); transform: translateY(-1px); background: #26181e; }
+    .mini-ev img {
+      width: 30px; height: 38px; border-radius: 4px; object-fit: cover; flex-shrink: 0; background: #2b131b;
+    }
+    .mini-ev-info { overflow: hidden; }
+    .mini-ev-title {
+      font-size: 0.72rem; font-weight: 700; color: #fff;
+      white-space: nowrap; overflow: hidden; text-overflow: ellipsis;
+    }
+    .mini-badges { display: flex; gap: 4px; margin-top: 2px; flex-wrap: wrap; }
+    .b-pill {
+      font-size: 0.58rem; font-weight: 800; padding: 1px 5px; border-radius: 3px;
+      text-transform: uppercase; background: var(--crimson); color: #fff;
+    }
+    .b-pill.break { background: #3b3235; color: #d6cdd0; border: 1px dashed #8a7c80; }
+    .b-pill.time { background: #2a2124; color: #c4b7bb; }
+
+    /* Нижняя плашка деталей при клике */
+    /* Маленькое всплывающее окошко прямо рядом с нажатой главой */
+    .cal-popover {
+      display: none;
+      position: fixed;
+      z-index: 250;
+      width: 290px;
+      background: #180e13;
+      border: 1px solid var(--crimson-bright);
+      border-radius: 12px;
+      padding: 14px;
+      box-shadow: 0 10px 28px rgba(0, 0, 0, 0.85);
+      gap: 12px;
+      align-items: flex-start;
+    }
+    .cal-popover.open { display: flex; }
+    .pop-close {
+      position: absolute;
+      top: 8px;
+      right: 10px;
+      background: transparent;
+      border: none;
+      color: var(--text-muted);
+      font-size: 0.95rem;
+      font-weight: 800;
+      cursor: pointer;
+    }
+    .pop-close:hover { color: #fff; }
+    .cal-popover img {
+      width: 58px;
+      height: 80px;
+      border-radius: 6px;
+      object-fit: cover;
+      border: 1px solid var(--crimson);
+      flex-shrink: 0;
+    }
+    .tag { font-size: 0.68rem; color: var(--crimson-bright); font-weight: 800; text-transform: uppercase; display: block; margin-bottom: 2px; }
+    .pop-btn {
+      display: inline-block;
+      margin-top: 8px;
+      background: var(--crimson);
+      color: #fff;
+      font-size: 0.72rem;
+      font-weight: 700;
+      padding: 5px 10px;
+      border-radius: 5px;
+      transition: 0.2s;
+    }
+    .pop-btn:hover { background: var(--crimson-bright); }
+  </style>
+</head>
+<body>
+
+  <header>
+    <div class="container nav-inner">
+      <a href="index.html" class="logo">REWKA <span>//</span> РЭВКА</a>
+      <a href="index.html" class="btn-back">← На главную</a>
+    </div>
+  </header>
+
+  <div class="container">
+    <div class="page-head">
+      <h1>Расписание выхода глав</h1>
+      <p>На случай, если потом кто-то скажет: «А я не знал, что сегодня новая глава»</p>
+    </div>
+
+    <div class="cal-toolbar">
+      <div class="toolbar-note">
+        <strong>График релизов в Японии по МСК</strong>
+        Нажми на карточку тайтла в календаре, чтобы увидеть детали
+      </div>
+
+      <div class="month-nav">
+        <button type="button" class="nav-circle" onclick="changeMonth(-1)">❮</button>
+        <h2 id="month-title">Декабрь 2026</h2>
+        <button type="button" class="nav-circle" onclick="changeMonth(1)">❯</button>
+      </div>
+
+      <div class="time-pill">🕒 18:00 · UTC+3 (МСК)</div>
+    </div>
+
+    <div class="cal-grid-wrap">
+      <div class="cal-weekdays">
+        <div>Понедельник</div>
+        <div>Вторник</div>
+        <div>Среда</div>
+        <div>Четверг</div>
+        <div>Пятница</div>
+        <div>Суббота</div>
+        <div>Воскресенье</div>
+      </div>
+      <div class="cal-days" id="cal-days"></div>
+    </div>
+
+            <!-- Мини-окошко рядом с нажатой главой -->
+    <div class="cal-popover" id="cal-popover">
+      <button type="button" class="pop-close" onclick="closePopover()">✕</button>
+      <img id="det-img" src="" alt="Обложка">
+      <div>
+        <span class="tag" id="det-tag">РЕЛИЗ</span>
+        <h4 id="det-title" style="font-size:0.92rem; margin-bottom:4px; padding-right:16px; line-height:1.25;">Название</h4>
+        <p id="det-desc" style="color:var(--text-muted); font-size:0.78rem; line-height:1.4;">Описание</p>
+        <a href="https://t.me" target="_blank" class="pop-btn">ТГК @rewka_ru</a>
+      </div>
+    </div>
+
+
+   <script>
+    const monthNames = [
+      "Январь", "Февраль", "Март", "Апрель", "Май", "Июнь",
+      "Июль", "Август", "Сентябрь", "Октябрь", "Ноябрь", "Декабрь"
+    ];
+
+    const covers = {
+      tougen:  "images/tougen.jpg",
+      gaiden:  "images/gaiden.jpg",
+      dead:    "images/DeadAccount.jpg",
+      melanco: "images/MelancoKilling.jpg",
+      noizu:   "images/NoizuRingu.jpg",
+      darwin:  "images/darwin.jpg",
+      klinok:  "images/klinok.png",
+      vatz:    "images/vatz.jpg"
+    };
+
+    // 1. БАЗОВОЕ РАСПИСАНИЕ ПО ДНЯМ НЕДЕЛИ (работает само на все месяцы вперёд)
+    // Дни недели: 0 = Вс, 1 = Пн, 2 = Вт, 3 = Ср, 4 = Чт, 5 = Пт, 6 = Сб
+    const weeklyRules = [
+      { weekday: 0, title: "Ватц (VATZ)", img: covers.vatz, startFrom: "2027-01-03", note: "Воскресенье (18:00 МСК) — Выход новой главы." },
+      { weekday: 1, title: "Шумовое кольцо", img: covers.noizu, note: "Понедельник (18:00 МСК) — Выход новой главы." },
+      { weekday: 2, title: "Сумеречный клинок", img: covers.klinok, note: "Вторник (18:00 МСК) — Выход новой главы." },
+      { weekday: 2, title: "Грехи Дарвина", img: covers.darwin, note: "Вторник (18:00 МСК) — Выход новой главы (MangaONE)." },
+      { weekday: 2, title: "Мёртвый Аккаунт", img: covers.dead, startFrom: "2027-02-02", note: "Вторник (18:00 МСК) — Выход новой главы после перерыва." },
+      { weekday: 3, title: "Тёмный демон", img: covers.tougen, note: "Среда (18:40 МСК) — Выход новой главы в Weekly Shonen Champion." }
+    ];
+
+    // 2. ОСОБЫЕ ДАТЫ, ПЕРЕРЫВЫ И НОМЕРА ГЛАВ (формат даты: "ГГГГ-ММ-ДД")
+    // Если указать override: true, эта запись заменит стандартную главу в этот день (удобно для перерывов и номеров глав)
+    const specialDates = {
+      "2026-12-02": [ { title: "Тёмный демон", badge: "ГЛ. 293", override: true, img: covers.tougen, note: "Среда, 2 декабря (18:40 МСК) — Выход 293 главы." } ],
+      "2026-12-08": [ { title: "Грехи Дарвина", badge: "ГЛ. 41-1", override: true, img: covers.darwin, note: "Вторник, 8 декабря (18:00 МСК) — Выход 1-й части 41-й главы." } ],
+      "2026-12-09": [ { title: "Тёмный демон", badge: "ГЛ. 294", override: true, img: covers.tougen, note: "Среда, 9 декабря (18:40 МСК) — Выход 294 главы." } ],
+      "2026-12-11": [ { title: "Меланхоличное убийство", badge: "ГЛ. 15-1", img: covers.melanco, note: "Пятница, 11 декабря (18:00 МСК) — Выход 1-й части 15-й главы." } ],
+      "2026-12-15": [
+        { title: "Мёртвый Аккаунт", badge: "ГЛ. 16", img: covers.dead, note: "Вторник, 15 декабря (18:00 МСК) — Выход 16-й главы. Далее перерыв до февраля!" },
+        { title: "Грехи Дарвина", badge: "ГЛ. 41-2", override: true, img: covers.darwin, note: "Вторник, 15 декабря (18:00 МСК) — Выход 2-й части 41-й главы." }
+      ],
+"2026-12-16": [ { title: "Тёмный демон", badge: "ПЕРЕРЫВ", isBreak: true, override: true, img: covers.tougen, note: "Среда, 16 декабря — Перерыв на этой неделе. Выход 292 главы перенесён на 23 декабря." } ],
+      "2026-12-20": [ { title: "Ватц (VATZ)", badge: "ПРЕМЬЕРА", img: covers.vatz, note: "Воскресенье, 20 декабря (18:00 МСК) — Премьера 1-й главы! Регулярный выход с 3/4 января." } ],
+      "2026-12-22": [
+        { title: "Грехи Дарвина", badge: "ГЛ. 42", override: true, img: covers.darwin, note: "Вторник, 22 декабря (18:00 МСК) — Выход 42-й главы." },
+        { title: "Мёртвый Аккаунт", badge: "ПЕРЕРЫВ", isBreak: true, img: covers.dead, note: "Перерыв автора до февраля 2027 года." }
+      ],
+      "2026-12-23": [ { title: "Тёмный демон", badge: "ГЛ. 295", override: true, img: covers.tougen, note: "Среда, 23 декабря (18:40 МСК) — Ожидается выход 295 главы." } ],
+      "2026-12-25": [ { title: "Меланхоличное убийство", badge: "ГЛ. 15-2", img: covers.melanco, note: "Пятница, 25 декабря (18:00 МСК) — Ожидается выход 2-й части 15-й главы." } ],
+      "2026-12-29": [ { title: "Мёртвый Аккаунт", badge: "ПЕРЕРЫВ", isBreak: true, img: covers.dead, note: "Перерыв автора до февраля 2027 года." } ],
+      "2026-12-30": [ { title: "Тёмный демон", badge: "ПЕРЕРЫВ", isBreak: true, override: true, img: covers.tougen, note: "Среда, 30 декабря — Перерыв на этой неделе. Выход 296 главы перенесён на 6 января." } ],
+      "2027-01-03": [ { title: "Ватц (VATZ)", badge: "ГЛ. 2", override: true, img: covers.vatz, note: "Воскресенье, 3 января (18:00 МСК) — Выход 2-й главы (выпуск от 4 января в Японии)." } ],
+      "2027-01-06": [ { title: "Тёмный демон", badge: "ПЕРЕРЫВ", override: true, img: covers.tougen, note: "Среда, 6 января (18:40 МСК) — Первый выпуск нового года, выход 294 главы." } ],
+      "2027-01-08": [ { title: "Меланхоличное убийство", badge: "ГЛ. 16-1", img: covers.melanco, note: "Пятница, 8 января (18:00 МСК) — Выход 1-й части 16-й главы." } ],
+      "2027-01-22": [ { title: "Меланхоличное убийство", badge: "ГЛ. 16-2", img: covers.melanco, note: "Пятница, 22 января (18:00 МСК) — Выход 2-й части 16-й главы." } ]
+    };
+    let viewYear = 2026;
+    let viewMonth = 11; // 11 = Декабрь (считается с 0)
+    let currentEventsMap = {};
+
+    function pad(n) { return n < 10 ? '0' + n : '' + n; }
+
+    // Расчёт выхода спин-оффа (6-е число, или пятница перед ним, если 6-е Сб/Вс)
+    function getSpinoffDay(year, month) {
+      const w = new Date(year, month, 6).getDay();
+      if (w === 6) return 5;
+      if (w === 0) return 4;
+      return 6;
+    }
+
+    function buildEventsForMonth(year, month) {
+      const map = {};
+      const daysInMonth = new Date(year, month + 1, 0).getDate();
+      const spinoffDay = getSpinoffDay(year, month);
+
+      for (let d = 1; d <= daysInMonth; d++) {
+        const dateStr = `${year}-${pad(month + 1)}-${pad(d)}`;
+        const weekday = new Date(year, month, d).getDay();
+        let list = [];
+
+        // 1. Добавляем еженедельные тайтлы по правилам
+        weeklyRules.forEach(rule => {
+          if (rule.weekday === weekday) {
+            if (!rule.startFrom || dateStr >= rule.startFrom) {
+            list.push({ title: rule.title, badge: "ГЛАВА", time: rule.time || "18:00", img: rule.img, note: rule.note });
+            }
+          }
+        });
+
+        // 2. Добавляем ежемесячный спин-офф
+                if (d === spinoffDay) {
+          list.push({
+            title: "Тёмный демон: спин-офф",
+            badge: "ГЛАВА",
+            time: "18:40",
+            img: covers.gaiden,
+            note: `${d} ${monthNames[month].toLowerCase()} (18:40 МСК) — Ежемесячный выход новой главы спин-оффа «Момокадо и Момока».`
+          });
+        }
+
+        // 3. Применяем особые даты, перерывы и номера глав
+        if (specialDates[dateStr]) {
+          specialDates[dateStr].forEach(sp => {
+            if (sp.override) {
+              list = list.filter(item => item.title !== sp.title);
+            }
+            list.push(sp);
+          });
+        }
+
+        if (list.length > 0) map[d] = list;
+      }
+      return map;
+    }
+
+    function renderCalendar() {
+      document.getElementById('month-title').textContent = `${monthNames[viewMonth]} ${viewYear}`;
+      currentEventsMap = buildEventsForMonth(viewYear, viewMonth);
+
+      const container = document.getElementById('cal-days');
+      container.innerHTML = '';
+
+      const now = new Date();
+      const isCurrentMonth = (now.getFullYear() === viewYear && now.getMonth() === viewMonth);
+      const todayDate = now.getDate();
+
+      const firstDay = new Date(viewYear, viewMonth, 1).getDay();
+      const offset = firstDay === 0 ? 6 : firstDay - 1;
+      const daysInMonth = new Date(viewYear, viewMonth + 1, 0).getDate();
+      const prevMonthDays = new Date(viewYear, viewMonth, 0).getDate();
+
+      for (let i = offset - 1; i >= 0; i--) {
+        container.innerHTML += `<div class="day-box other-month"><div class="day-num">${prevMonthDays - i}</div></div>`;
+      }
+
+      for (let d = 1; d <= daysInMonth; d++) {
+        const isToday = (isCurrentMonth && d === todayDate) ? 'today' : '';
+        const evList = currentEventsMap[d] || [];
+        let evHtml = '<div class="events-stack">';
+
+        evList.forEach((ev, idx) => {
+          const pillClass = ev.isBreak ? 'b-pill break' : 'b-pill';
+          evHtml += `
+            <div class="mini-ev" onclick="openDetail(${d}, ${idx}, event)">
+              <img src="${ev.img}" onerror="this.src='https://placehold.co'" alt="">
+              <div class="mini-ev-info">
+                <div class="mini-ev-title">${ev.title}</div>
+                <div class="mini-badges">
+                  <span class="${pillClass}">${ev.badge}</span>
+                  ${ev.isBreak ? '' : `<span class="b-pill time">${ev.time || (ev.title.includes('Тёмный демон') ? '18:40' : '18:00')}</span>`}
+                </div>
+              </div>
+            </div>`;
+        });
+        evHtml += '</div>';
+
+        container.innerHTML += `
+          <div class="day-box ${isToday}">
+            <div class="day-num">${d}</div>
+            ${evHtml}
+          </div>`;
+      }
+
+      const totalCells = offset + daysInMonth;
+      const nextDays = (7 - (totalCells % 7)) % 7;
+      for (let i = 1; i <= nextDays; i++) {
+        container.innerHTML += `<div class="day-box other-month"><div class="day-num">${i}</div></div>`;
+      }
+    }
+
+    function openDetail(day, idx, e) {
+      e.stopPropagation();
+      const ev = currentEventsMap[day][idx];
+      const pop = document.getElementById('cal-popover');
+
+      document.getElementById('det-img').src = ev.img;
+      document.getElementById('det-tag').textContent = `${day} ${monthNames[viewMonth]} ${viewYear} · ${ev.badge}`;
+      document.getElementById('det-title').textContent = ev.title;
+      document.getElementById('det-desc').textContent = ev.note;
+
+      pop.classList.add('open');
+
+      const rect = e.currentTarget.getBoundingClientRect();
+      const popW = 290;
+      const popH = pop.offsetHeight || 140;
+
+      let left = rect.right + 10;
+      if (left + popW > window.innerWidth - 12) left = rect.left - popW - 10;
+      if (left < 12) left = 12;
+
+      let top = rect.top;
+      if (top + popH > window.innerHeight - 12) top = window.innerHeight - popH - 12;
+      if (top < 76) top = 76;
+
+      pop.style.left = left + 'px';
+      pop.style.top = top + 'px';
+    }
+
+    function closePopover() {
+      document.getElementById('cal-popover').classList.remove('open');
+    }
+
+    document.addEventListener('click', (e) => {
+      const pop = document.getElementById('cal-popover');
+      if (pop && pop.classList.contains('open') && !pop.contains(e.target)) closePopover();
+    });
+    window.addEventListener('scroll', closePopover);
+
+    function changeMonth(step) {
+      viewMonth += step;
+      if (viewMonth < 0) { viewMonth = 11; viewYear--; }
+      if (viewMonth > 11) { viewMonth = 0; viewYear++; }
+      renderCalendar();
+    }
+
+    renderCalendar();
+  </script>
+</body>
+</html>

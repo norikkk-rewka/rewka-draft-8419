@@ -1,0 +1,295 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Название тайтла — REWKA | РЭВКА</title>
+  <link rel="preconnect" href="https://googleapis.com">
+  <link rel="preconnect" href="https://gstatic.com" crossorigin>
+  <link href="https://googleapis.com" rel="stylesheet">
+  <style>
+    :root {
+      --bg-dark: #090607;
+      --bg-card: #140b0e;
+      --burgundy: #4a0d19;
+      --crimson: #9e162e;
+      --crimson-bright: #d91e3e;
+      --text-main: #f3ecee;
+      --text-muted: #a8999e;
+      --border-color: rgba(158, 22, 46, 0.35);
+    }
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+    body {
+      background-color: var(--bg-dark);
+      background-image: radial-gradient(circle at 15% 15%, rgba(74, 13, 25, 0.35) 0%, transparent 50%);
+      color: var(--text-main);
+      font-family: 'Montserrat', sans-serif;
+      line-height: 1.6;
+    }
+    a { color: inherit; text-decoration: none; }
+    .container { max-width: 1120px; margin: 0 auto; padding: 0 20px; }
+
+    header {
+      position: fixed; top: 0; width: 100%; z-index: 100;
+      background: rgba(9, 6, 7, 0.92); backdrop-filter: blur(10px);
+      border-bottom: 1px solid var(--border-color);
+    }
+    .nav-inner { display: flex; justify-content: space-between; align-items: center; height: 66px; }
+    .logo { font-weight: 800; font-size: 1.1rem; text-transform: uppercase; }
+    .logo span { color: var(--crimson-bright); }
+    .nav-right { display: flex; gap: 10px; }
+    .btn-back {
+      border: 1px solid var(--crimson-bright); padding: 8px 14px; border-radius: 6px;
+      font-size: 0.82rem; font-weight: 700; transition: 0.2s;
+    }
+    .btn-back:hover { background: var(--crimson); }
+
+    /* Карточка-шапка тайтла */
+    .title-hero {
+      padding: 110px 0 50px;
+      display: grid; grid-template-columns: 300px 1fr; gap: 36px; align-items: start;
+    }
+    .title-poster {
+      width: 100%; border-radius: 14px; border: 2px solid var(--crimson);
+      box-shadow: 0 12px 30px rgba(0, 0, 0, 0.7); display: block;
+    }
+    .tag { font-size: 0.78rem; color: var(--crimson-bright); font-weight: 700; margin-bottom: 8px; display: block; text-transform: uppercase; }
+    .title-info h1 { font-size: clamp(1.8rem, 3.5vw, 2.7rem); line-height: 1.15; margin-bottom: 14px; }
+    .meta-pills { display: flex; flex-wrap: wrap; gap: 8px; margin-bottom: 18px; }
+    .pill {
+      background: #1c0e13; border: 1px solid var(--border-color);
+      padding: 5px 12px; border-radius: 999px; font-size: 0.8rem; font-weight: 600;
+    }
+    .title-synopsis { color: var(--text-muted); font-size: 0.96rem; margin-bottom: 24px; }
+    .hero-buttons { display: flex; flex-wrap: wrap; gap: 12px; }
+
+    .btn {
+      display: inline-block; background: var(--crimson); color: #fff;
+      font-weight: 700; font-size: 0.88rem; padding: 11px 20px; border-radius: 8px;
+      border: none; cursor: pointer; transition: 0.2s; text-align: center;
+    }
+    .btn:hover { background: var(--crimson-bright); }
+    .btn-outline { background: transparent; border: 1px solid var(--crimson-bright); }
+    .btn-outline:hover { background: var(--crimson); }
+
+    section { padding: 45px 0; }
+    .section-title { font-size: 1.55rem; font-weight: 800; text-transform: uppercase; margin-bottom: 8px; display: flex; align-items: center; gap: 10px; }
+    .section-title::before { content: ""; width: 8px; height: 24px; background: var(--crimson-bright); border-radius: 2px; }
+    .section-subtitle { color: var(--text-muted); margin-bottom: 24px; font-size: 0.92rem; }
+
+    /* Персонаж дня и бинго */
+    .daily-box {
+      background: var(--bg-card); border: 1px solid var(--border-color); border-radius: 12px;
+      padding: 22px; margin-bottom: 32px; display: flex; flex-wrap: wrap;
+      align-items: center; justify-content: space-between; gap: 20px;
+    }
+    .daily-info { display: flex; align-items: center; gap: 16px; flex: 1; min-width: 250px; }
+    .daily-avatar { width: 80px; height: 80px; border-radius: 10px; object-fit: cover; border: 2px solid var(--crimson-bright); }
+
+    .bingo-grid { display: flex; flex-wrap: wrap; gap: 20px; justify-content: center; }
+    .bingo-card {
+      background: var(--bg-card); border: 1px solid var(--border-color); border-radius: 10px;
+      padding: 16px; text-align: center; max-width: 320px; width: 100%;
+    }
+    .bingo-card img {
+      width: 100%; height: auto; max-height: 340px; object-fit: contain;
+      border-radius: 6px; margin-bottom: 12px; background: #0d080a;
+    }
+    .bingo-card h4 { font-size: 0.95rem; margin-bottom: 10px; }
+
+    /* Раскрывающиеся статьи и интервью (аккордеон) */
+    .accordion-list { display: flex; flex-direction: column; gap: 14px; padding-bottom: 70px; }
+    .acc-item {
+      background: var(--bg-card); border: 1px solid var(--border-color);
+      border-radius: 12px; overflow: hidden; transition: 0.25s;
+    }
+    .acc-item.open { border-color: var(--crimson-bright); }
+    .acc-header {
+      width: 100%; background: transparent; border: none; color: var(--text-main);
+      padding: 20px 24px; text-align: left; cursor: pointer;
+      display: flex; justify-content: space-between; align-items: center; gap: 16px;
+      font-family: inherit;
+    }
+    .acc-header:hover { background: rgba(158, 22, 46, 0.12); }
+    .acc-header-left span {
+      display: block; font-size: 0.74rem; font-weight: 700;
+      color: var(--crimson-bright); text-transform: uppercase; margin-bottom: 4px;
+    }
+    .acc-header-left h3 { font-size: 1.12rem; font-weight: 700; }
+    .acc-icon { font-size: 1.3rem; font-weight: 800; color: var(--crimson-bright); transition: transform 0.3s ease; }
+    .acc-item.open .acc-icon { transform: rotate(45deg); }
+
+    .acc-content {
+      display: none; padding: 0 24px 24px; border-top: 1px solid rgba(255, 255, 255, 0.06);
+      color: var(--text-main); font-size: 0.94rem;
+    }
+    .acc-item.open .acc-content { display: block; padding-top: 18px; }
+    .acc-content p { margin-bottom: 12px; }
+
+    @media (max-width: 780px) { .title-hero { grid-template-columns: 1fr; } .title-poster { max-width: 280px; margin: 0 auto; } }
+  </style>
+</head>
+<body>
+
+  <header>
+    <div class="container nav-inner">
+      <a href="index.html" class="logo">REWKA <span>//</span> РЭВКА</a>
+      <div class="nav-right">
+        <a href="titles.html" class="btn-back">Все тайтлы</a>
+        <a href="index.html" class="btn-back">На главную</a>
+      </div>
+    </div>
+  </header>
+
+  <div class="container">
+    <!-- Шапка тайтла -->
+    <div class="title-hero">
+      <img class="title-poster" src="images/tougen.jpg" onerror="this.src='https://placehold.co'" alt="Обложка тайтла">
+      <div class="title-info">
+        <span class="tag">Онгоинг // Команда перевода «Рэвка»</span>
+        <h1>Название тайтла</h1>
+        <div class="meta-pills">
+          <span class="pill">Автор: Имя автора</span>
+          <span class="pill">Год: 2025</span>
+          <span class="pill">Жанры: Боевик, Фэнтези</span>
+        </div>
+        <p class="title-synopsis">
+          Здесь размещается полное описание сюжета этого тайтла. Когда будешь копировать этот шаблон под конкретную мангу, просто замени обложку, название, жанры и текст описания.
+        </p>
+        <div class="hero-buttons">
+          <a href="https://mangalib.me" target="_blank" class="btn">Читать на MangaLib</a>
+          <a href="https://t.me" target="_blank" class="btn btn-outline">ТГК команды</a>
+          <a href="schedule.html" class="btn btn-outline">Расписание глав</a>
+        </div>
+      </div>
+    </div>
+
+    <!-- Интерактивы и бинго тайтла -->
+    <section id="interactives">
+      <h2 class="section-title">Интерактивы и бинго</h2>
+      <p class="section-subtitle">Вытяни персонажа дня или скачай шаблон для нашего Telegram-канала</p>
+
+      <div class="daily-box">
+        <div class="daily-info">
+          <img id="daily-img" class="daily-avatar" src="https://placehold.co?" alt="Персонаж дня">
+          <div>
+            <span class="tag" id="daily-faction">Нажми кнопку справа</span>
+            <h3 id="daily-name">Ваш персонаж дня</h3>
+            <p id="daily-desc" style="color:var(--text-muted); font-size:0.88rem;">Узнай, кто из героев этого тайтла выпадает тебе сегодня.</p>
+          </div>
+        </div>
+        <button type="button" class="btn" onclick="pickDaily()">Вытянуть персонажа</button>
+      </div>
+
+      <div class="bingo-grid">
+        <div class="bingo-card">
+          <img src="images/bingo_oni.png" onerror="this.src='https://placehold.co'" alt="Шаблон 1">
+          <h4>Шаблон / Бинго #1</h4>
+          <button type="button" class="btn btn-outline" onclick="downloadImg('images/bingo_oni.png', 'bingo_1.png')">Скачать картинку</button>
+        </div>
+
+        <div class="bingo-card">
+          <img src="images/bingo_momo.png" onerror="this.src='https://placehold.co'" alt="Шаблон 2">
+          <h4>Шаблон / Бинго #2</h4>
+          <button type="button" class="btn btn-outline" onclick="downloadImg('images/bingo_momo.png', 'bingo_2.png')">Скачать картинку</button>
+        </div>
+      </div>
+    </section>
+
+    <!-- Раскрывающиеся статьи и интервью -->
+    <section id="articles">
+      <h2 class="section-title">Статьи, разборы и интервью</h2>
+      <p class="section-subtitle">Нажми на любой заголовок ниже, чтобы раскрыть текст</p>
+
+      <div class="accordion-list">
+        <!-- Статья 1 -->
+        <div class="acc-item">
+          <button type="button" class="acc-header" onclick="toggleAccordion(this)">
+            <div class="acc-header-left">
+              <span>Статья // Разбор</span>
+              <h3>Заголовок первой статьи (например: Персонажи как боги)</h3>
+            </div>
+            <div class="acc-icon">+</div>
+          </button>
+          <div class="acc-content">
+            <p>Сюда вставляется полный текст статьи. Можно писать сколько угодно абзацев, добавлять жирный текст через тег <strong>&lt;strong&gt;...&lt;/strong&gt;</strong> и картинки.</p>
+            <p>Второй абзац рассуждений команды «Рэвка».</p>
+          </div>
+        </div>
+
+        <!-- Статья 2 -->
+        <div class="acc-item">
+          <button type="button" class="acc-header" onclick="toggleAccordion(this)">
+            <div class="acc-header-left">
+              <span>Сюжет // Хронология</span>
+              <h3>Пересказ сюжетных арок</h3>
+            </div>
+            <div class="acc-icon">+</div>
+          </button>
+          <div class="acc-content">
+            <p><strong>Арка 1:</strong> Краткий или подробный пересказ событий с ключевыми главами.</p>
+            <p><strong>Арка 2:</strong> Продолжение сюжета и появление новых персонажей.</p>
+          </div>
+        </div>
+
+        <!-- Статья 3 -->
+        <div class="acc-item">
+          <button type="button" class="acc-header" onclick="toggleAccordion(this)">
+            <div class="acc-header-left">
+              <span>Перевод // Автор</span>
+              <h3>Интервью с автором манги</h3>
+            </div>
+            <div class="acc-icon">+</div>
+          </button>
+          <div class="acc-content">
+            <p>Перевод интервью и комментариев автора от команды «Рэвка».</p>
+          </div>
+        </div>
+      </div>
+    </section>
+  </div>
+
+  <script>
+    // Раскрытие и закрытие статей (аккордеон)
+    function toggleAccordion(btn) {
+      const item = btn.parentElement;
+      item.classList.toggle('open');
+    }
+
+    // Персонаж дня (замени список под нужный тайтл)
+    const chars = [
+      { name: "Персонаж #1", faction: "Фракция / Роль", desc: "Описание характера персонажа на сегодня.", img: "https://placehold.co" },
+      { name: "Персонаж #2", faction: "Фракция / Роль", desc: "Описание характера персонажа на сегодня.", img: "https://placehold.co" },
+      { name: "Персонаж #3", faction: "Фракция / Роль", desc: "Описание характера персонажа на сегодня.", img: "https://placehold.co" }
+    ];
+
+    function pickDaily() {
+      const c = chars[Math.floor(Math.random() * chars.length)];
+      document.getElementById('daily-name').textContent = c.name;
+      document.getElementById('daily-faction').textContent = c.faction;
+      document.getElementById('daily-desc').textContent = c.desc;
+      document.getElementById('daily-img').src = c.img;
+    }
+
+    // Скачивание бинго
+    async function downloadImg(url, filename) {
+      try {
+        const res = await fetch(url);
+        const blob = await res.blob();
+        const a = document.createElement('a');
+        a.href = URL.createObjectURL(blob);
+        a.download = filename;
+        document.body.appendChild(a);
+        a.click();
+        document.body.removeChild(a);
+        URL.revokeObjectURL(a.href);
+      } catch (e) {
+        const a = document.createElement('a');
+        a.href = url;
+        a.download = filename;
+        a.click();
+      }
+    }
+  </script>
+</body>
+</html>

@@ -1,0 +1,321 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Айсберг команды — REWKA | РЭВКА</title>
+  <link rel="preconnect" href="https://googleapis.com">
+  <link rel="preconnect" href="https://gstatic.com" crossorigin>
+  <link href="https://googleapis.com" rel="stylesheet">
+  <style>
+    :root {
+      --bg-dark: #090607;
+      --bg-card: #140b0e;
+      --burgundy: #4a0d19;
+      --crimson: #9e162e;
+      --crimson-bright: #d91e3e;
+      --text-main: #f3ecee;
+      --text-muted: #a8999e;
+      --border-color: rgba(158, 22, 46, 0.35);
+    }
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+    body {
+      background-color: var(--bg-dark);
+      background-image: radial-gradient(circle at 20% 20%, rgba(74, 13, 25, 0.35) 0%, transparent 50%);
+      color: var(--text-main);
+      font-family: 'Montserrat', sans-serif;
+      line-height: 1.6;
+    }
+    a { color: inherit; text-decoration: none; }
+    .container { max-width: 1120px; margin: 0 auto; padding: 0 20px; }
+
+    header {
+      position: fixed; top: 0; width: 100%; z-index: 100;
+      background: rgba(9, 6, 7, 0.92); backdrop-filter: blur(10px);
+      border-bottom: 1px solid var(--border-color);
+    }
+    .nav-inner { display: flex; justify-content: space-between; align-items: center; height: 66px; }
+    .logo { font-weight: 800; font-size: 1.1rem; text-transform: uppercase; }
+    .logo span { color: var(--crimson-bright); }
+    .btn-back {
+      border: 1px solid var(--crimson-bright); padding: 8px 16px; border-radius: 6px;
+      font-size: 0.85rem; font-weight: 700; transition: 0.2s;
+    }
+    .btn-back:hover { background: var(--crimson); }
+
+    .page-head { padding: 115px 0 36px; text-align: center; }
+    .badge {
+      display: inline-block; background: var(--crimson); color: #fff;
+      font-size: 0.74rem; font-weight: 700; text-transform: uppercase;
+      letter-spacing: 1.2px; padding: 5px 14px; border-radius: 4px; margin-bottom: 12px;
+    }
+    .page-head h1 { font-size: clamp(2rem, 4vw, 3rem); text-transform: uppercase; margin-bottom: 10px; }
+    .page-head p { color: var(--text-muted); max-width: 660px; margin: 0 auto; }
+
+    /* Основной блок айсберга */
+    /* Основной блок айсберга под вертикальную картинку */
+    .iceberg-wrap {
+      display: grid;
+      grid-template-columns: 360px 1fr;
+      gap: 28px;
+      background: var(--bg-card);
+      border: 1px solid var(--border-color);
+      border-radius: 16px;
+      padding: 26px;
+      margin-bottom: 80px;
+      align-items: start;
+    }
+
+    .iceberg-visual {
+      position: relative;
+      border-radius: 12px;
+      overflow: hidden;
+      border: 1px solid var(--crimson);
+      height: 520px;
+      background: #040e1d;
+    }
+    .iceberg-visual img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      display: block;
+    }
+    .iceberg-layers-overlay {
+      position: absolute;
+      inset: 0;
+      display: flex;
+      flex-direction: column;
+    }
+    .iceberg-zone {
+      flex: 1;
+      border-bottom: 1px dashed rgba(255, 255, 255, 0.45);
+      background: rgba(9, 6, 7, 0.22);
+      cursor: pointer;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      padding: 6px 8px;
+      text-align: center;
+      transition: 0.25s;
+    }
+    /* Линия воды на новой картинке проходит на 33% сверху (соотношение 2 к 1 относительно остальных уровней) */
+        /* Точная подгонка под красные линии макета */
+    .iceberg-zone:nth-child(1) { flex: 0.72; } /* Верхушка (над 1-й красной линией) */
+    .iceberg-zone:nth-child(2) {
+      flex: 1.05;
+      border-bottom: 2px solid rgba(255, 255, 255, 0.85); /* Ровно по кромке воды! */
+    }
+    .iceberg-zone:nth-child(3) { flex: 1.28; } /* Мелководье */
+    .iceberg-zone:nth-child(4) { flex: 1.12; } /* Глубина */
+    .iceberg-zone:nth-child(5) { flex: 1.12; } /* Тёмная глубина */
+    .iceberg-zone:nth-child(6) { flex: 1.15; border-bottom: none; } /* Бездна (самое дно) */
+    .iceberg-zone:last-child { border-bottom: none; }
+    .iceberg-zone span {
+      font-size: 0.65rem;
+      text-transform: uppercase;
+      letter-spacing: 1px;
+      color: #ffd1d9;
+      font-weight: 800;
+      text-shadow: 0 1px 4px #000;
+    }
+    .iceberg-zone strong {
+      font-size: 0.94rem;
+      font-weight: 800;
+      color: #fff;
+      text-shadow: 0 2px 8px #000;
+    }
+    .iceberg-zone:hover, .iceberg-zone.active {
+      background: rgba(158, 22, 46, 0.58);
+    }
+
+    @media (max-width: 840px) {
+      .iceberg-wrap { grid-template-columns: 1fr; }
+      .iceberg-visual { height: 460px; max-width: 340px; margin: 0 auto; width: 100%; }
+    }
+
+    /* Правая колонка с раскрывающимися пунктами уровня */
+    .tag { font-size: 0.78rem; color: var(--crimson-bright); font-weight: 800; margin-bottom: 6px; display: block; text-transform: uppercase; }
+    .iceberg-info h2 { font-size: 1.55rem; margin-bottom: 6px; }
+    .iceberg-desc { color: var(--text-muted); font-size: 0.92rem; margin-bottom: 20px; }
+
+    .facts-list { display: flex; flex-direction: column; gap: 12px; }
+    .fact-card {
+      background: #1b0d12;
+      border: 1px solid rgba(255, 255, 255, 0.08);
+      border-left: 4px solid var(--crimson-bright);
+      border-radius: 0 10px 10px 0;
+      padding: 14px 18px;
+      cursor: pointer;
+      transition: 0.2s;
+    }
+    .fact-card:hover { background: #241118; border-color: var(--crimson-bright); }
+    .fact-head {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      font-weight: 700;
+      font-size: 0.98rem;
+    }
+    .fact-toggle { color: var(--crimson-bright); font-weight: 800; font-size: 1.1rem; }
+    .fact-body {
+      display: none;
+      margin-top: 10px;
+      padding-top: 10px;
+      border-top: 1px solid rgba(255, 255, 255, 0.07);
+      font-size: 0.88rem;
+      color: var(--text-muted);
+    }
+    .fact-card.open .fact-body { display: block; }
+    .fact-card.open .fact-toggle { transform: rotate(45deg); }
+
+    @media (max-width: 840px) {
+      .iceberg-wrap { grid-template-columns: 1fr; }
+      .iceberg-visual { height: 320px; }
+    }
+  </style>
+</head>
+<body>
+
+  <header>
+    <div class="container nav-inner">
+      <a href="index.html" class="logo">REWKA <span>//</span> РЭВКА</a>
+      <a href="index.html" class="btn-back">← На главную</a>
+    </div>
+  </header>
+
+  <div class="container">
+    <div class="page-head">
+      <span class="badge">Лор, мемы и закулисье</span>
+      <h1>Айсберг команды «Рэвка»</h1>
+      <p>Выбирай уровень погружения слева и нажимай на любой пункт справа, чтобы узнать его историю.</p>
+    </div>
+
+    <div class="iceberg-wrap">
+      <!-- Картинка айсберга слева (положи файл iceberg.jpg в папку images/) -->
+      <div class="iceberg-visual">
+        <img src="images/iceberg.jpg" onerror="this.style.opacity='0'" alt="Айсберг команды «Рэвка»">
+                <div class="iceberg-layers-overlay">
+          <div class="iceberg-zone active" onclick="showLevel(1, this)">
+            <span>Уровень 1</span>
+            <strong>Верхушка айсберга</strong>
+          </div>
+          <div class="iceberg-zone" onclick="showLevel(2, this)">
+            <span>Уровень 2</span>
+            <strong>Поверхность воды</strong>
+          </div>
+          <div class="iceberg-zone" onclick="showLevel(3, this)">
+            <span>Уровень 3</span>
+            <strong>Мелководье</strong>
+          </div>
+          <div class="iceberg-zone" onclick="showLevel(4, this)">
+            <span>Уровень 4</span>
+            <strong>Глубина</strong>
+          </div>
+          <div class="iceberg-zone" onclick="showLevel(5, this)">
+            <span>Уровень 5</span>
+            <strong>Тёмные воды</strong>
+          </div>
+                   <div class="iceberg-zone" onclick="showLevel(6, this)">
+            <span>Уровень 6</span>
+            <strong>Бездна</strong>
+          </div>
+        </div>
+      </div>
+
+      <!-- Список фактов выбранного уровня справа -->
+      <div class="iceberg-info">
+        <span class="tag" id="ib-tag">УРОВЕНЬ 1 // ВЕРХУШКА АЙСБЕРГА</span>
+        <h2 id="ib-title">То, что знают все читатели</h2>
+        <p class="iceberg-desc" id="ib-desc">Базовые факты о команде «Рэвка» и наших главных тайтлах.</p>
+
+        <div class="facts-list" id="ib-facts"></div>
+      </div>
+    </div>
+  </div>
+
+  <script>
+    // СЮДА ВПИСЫВАЙ ВАШИ ФАКТЫ, МЕМЫ И ИСТОРИИ ДЛЯ КАЖДОГО УРОВНЯ
+        const icebergData = {
+      1: {
+        tag: "УРОВЕНЬ 1 // ВЕРХУШКА АЙСБЕРГА",
+        title: "То, что знают все читатели",
+        desc: "Базовые факты о команде «Рэвка» и наших главных тайтлах.",
+        items: [
+          { title: "Девиз «Всё просто и легко»", text: "Главная философия команды «Рэвка», с которой начинался наш канал @rewka_ru." },
+          { title: "14 тайтлов в портфеле", text: "От «Тёмного демона» и «Мёртвого Аккаунта» до новинки «Ватц»." },
+          { title: "Фирменные бинго и карточки отношений", text: "Шаблоны от команды, которые подписчики заполняют в комментариях." }
+        ]
+      },
+      2: {
+        tag: "УРОВЕНЬ 2 // ПОВЕРХНОСТЬ ВОДЫ",
+        title: "Для постоянных подписчиков ТГК",
+        desc: "Истории, которые знают те, кто активно сидит в @rewka_ru и @tougen_anki_ru.",
+        items: [
+          { title: "Отдельный канал по Tougen Anki", text: "Почему по «Тёмному демону» появился собственный уютный канал @tougen_anki_ru." },
+          { title: "Среда 18:40 — время X", text: "Еженедельное ожидание новой главы в Японии и быстрый перевод." }
+        ]
+      },
+      3: {
+        tag: "УРОВЕНЬ 3 // МЕЛКОВОДЬЕ",
+        title: "Локальные мемы и шутки фандома",
+        desc: "То, над чем смеются в комментариях и чате.",
+        items: [
+          { title: "Впиши сюда первый локальный мем", text: "Подробное объяснение, откуда пошла эта шутка среди Рэв, Молли, Норика, Ями и Грэйс." },
+          { title: "Впиши сюда второй локальный мем", text: "История появления мема в комментариях под главами." }
+        ]
+      },
+      4: {
+        tag: "УРОВЕНЬ 4 // ГЛУБИНА",
+        title: "Закулисье работы над главами",
+        desc: "Секреты клина, тайпа и ночных дедлайнов команды.",
+        items: [
+          { title: "Самый сложный звук для клина", text: "Расскажи о странице, на перерисовку которой ушло больше всего времени." },
+          { title: "Забавные опечатки до редактуры", text: "Смешные моменты из рабочего чата команды." }
+        ]
+      },
+      5: {
+        tag: "УРОВЕНЬ 5 // ТЁМНЫЕ ВОДЫ",
+        title: "Редкие факты и старые локальные истории",
+        desc: "То, что помнят только ветераны канала, которые с нами с первых релизов.",
+        items: [
+          { title: "Первые версии переводов и оформления", text: "Как выглядели самые ранние посты и обложки «Рэвки»." },
+          { title: "Забытые мемы из старых обсуждений", text: "Внутренние шутки команды, которые почти никто уже не вспоминает." }
+        ]
+      },
+      6: {
+        tag: "УРОВЕНЬ 6 // БЕЗДНА",
+        title: "Тайные архивы «Рэвки»",
+        desc: "То, что знают только сами участники команды (Рэв, Молли, Норик, Ями и Грэйс).",
+        items: [
+          { title: "Секретные черновики и невышедшие идеи", text: "То, что осталось за кадром рабочего чата команды." },
+          { title: "Планы на будущие проекты", text: "Небольшой намёк для самых любопытных читателей, дошедших до самого дна айсберга." }
+        ]
+      }
+    };
+
+    function showLevel(num, el) {
+      document.querySelectorAll('.iceberg-zone').forEach(z => z.classList.remove('active'));
+      if (el) el.classList.add('active');
+
+      const d = icebergData[num];
+      document.getElementById('ib-tag').textContent = d.tag;
+      document.getElementById('ib-title').textContent = d.title;
+      document.getElementById('ib-desc').textContent = d.desc;
+
+      const list = document.getElementById('ib-facts');
+      list.innerHTML = d.items.map(item => `
+        <div class="fact-card" onclick="this.classList.toggle('open')">
+          <div class="fact-head">
+            <span>${item.title}</span>
+            <span class="fact-toggle">+</span>
+          </div>
+          <div class="fact-body">${item.text}</div>
+        </div>
+      `).join('');
+    }
+
+    showLevel(1);
+  </script>
+</body>
+</html>
