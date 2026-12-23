@@ -3,7 +3,7 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>Название тайтла — REWKA | РЭВКА</title>
+  <title>Примерка 12 стилей — Тёмный демон | REWKA</title>
   <link rel="preconnect" href="https://googleapis.com">
   <link rel="preconnect" href="https://gstatic.com" crossorigin>
   <link href="https://googleapis.com" rel="stylesheet">
@@ -19,277 +19,615 @@
       --border-color: rgba(158, 22, 46, 0.35);
     }
     * { box-sizing: border-box; margin: 0; padding: 0; }
-    body {
-      background-color: var(--bg-dark);
-      background-image: radial-gradient(circle at 15% 15%, rgba(74, 13, 25, 0.35) 0%, transparent 50%);
-      color: var(--text-main);
-      font-family: 'Montserrat', sans-serif;
-      line-height: 1.6;
-    }
+    body { background: var(--bg-dark); color: var(--text-main); font-family: 'Montserrat', sans-serif; line-height: 1.6; overflow-x: hidden; }
     a { color: inherit; text-decoration: none; }
     .container { max-width: 1120px; margin: 0 auto; padding: 0 20px; }
 
-    header {
-      position: fixed; top: 0; width: 100%; z-index: 100;
-      background: rgba(9, 6, 7, 0.92); backdrop-filter: blur(10px);
-      border-bottom: 1px solid var(--border-color);
-    }
-    .nav-inner { display: flex; justify-content: space-between; align-items: center; height: 66px; }
-    .logo { font-weight: 800; font-size: 1.1rem; text-transform: uppercase; }
-    .logo span { color: var(--crimson-bright); }
-    .nav-right { display: flex; gap: 10px; }
-    .btn-back {
-      border: 1px solid var(--crimson-bright); padding: 8px 14px; border-radius: 6px;
-      font-size: 0.82rem; font-weight: 700; transition: 0.2s;
-    }
-    .btn-back:hover { background: var(--crimson); }
+  <div style="background:#0d080a; border-bottom:1px solid rgba(158, 22, 46, 0.35); padding:10px 20px;">
+    <div class="container" style="display:flex; justify-content:space-between; align-items:center; flex-wrap:wrap; gap:10px;">
+      <a href="titles.html" style="font-size:0.82rem; font-weight:700; color:#a8999e;">← Все тайтлы команды</a>
+      <a href="index.html" style="font-size:0.82rem; font-weight:800; color:#d91e3e;">REWKA // РЭВКА</a>
+    </div>
+  </div>
 
-    /* Карточка-шапка тайтла */
-    .title-hero {
-      padding: 110px 0 50px;
-      display: grid; grid-template-columns: 300px 1fr; gap: 36px; align-items: start;
+    .demo-bar {
+      position: sticky; top: 0; z-index: 300;
+      background: rgba(9, 6, 7, 0.96); backdrop-filter: blur(10px);
+      border-bottom: 1px solid var(--crimson); padding: 10px 14px;
+      display: flex; flex-wrap: wrap; justify-content: center; align-items: center; gap: 6px;
     }
-    .title-poster {
-      width: 100%; border-radius: 14px; border: 2px solid var(--crimson);
-      box-shadow: 0 12px 30px rgba(0, 0, 0, 0.7); display: block;
+    .mode-btn {
+      background: #1a0d12; border: 1px solid var(--border-color); color: var(--text-main);
+      padding: 6px 12px; border-radius: 999px; font-size: 0.74rem; font-weight: 700;
+      cursor: pointer; transition: 0.2s; font-family: inherit;
     }
-    .tag { font-size: 0.78rem; color: var(--crimson-bright); font-weight: 700; margin-bottom: 8px; display: block; text-transform: uppercase; }
-    .title-info h1 { font-size: clamp(1.8rem, 3.5vw, 2.7rem); line-height: 1.15; margin-bottom: 14px; }
-    .meta-pills { display: flex; flex-wrap: wrap; gap: 8px; margin-bottom: 18px; }
-    .pill {
-      background: #1c0e13; border: 1px solid var(--border-color);
-      padding: 5px 12px; border-radius: 999px; font-size: 0.8rem; font-weight: 600;
-    }
-    .title-synopsis { color: var(--text-muted); font-size: 0.96rem; margin-bottom: 24px; }
-    .hero-buttons { display: flex; flex-wrap: wrap; gap: 12px; }
+    .mode-btn.new-tag { border-color: #ff6b86; }
+    .mode-btn.active, .mode-btn:hover { background: var(--crimson); border-color: var(--crimson-bright); }
 
-    .btn {
-      display: inline-block; background: var(--crimson); color: #fff;
-      font-weight: 700; font-size: 0.88rem; padding: 11px 20px; border-radius: 8px;
-      border: none; cursor: pointer; transition: 0.2s; text-align: center;
-    }
+    .btn { display: inline-block; background: var(--crimson); color: #fff; font-weight: 700; font-size: 0.85rem; padding: 10px 18px; border-radius: 8px; transition: 0.2s; cursor: pointer; border: none; }
     .btn:hover { background: var(--crimson-bright); }
     .btn-outline { background: transparent; border: 1px solid var(--crimson-bright); }
     .btn-outline:hover { background: var(--crimson); }
+    .tag { font-size: 0.75rem; color: var(--crimson-bright); font-weight: 800; text-transform: uppercase; display: block; margin-bottom: 6px; }
+    .pill { background: #1e0f14; border: 1px solid var(--border-color); padding: 4px 12px; border-radius: 999px; font-size: 0.78rem; font-weight: 600; }
 
-    section { padding: 45px 0; }
-    .section-title { font-size: 1.55rem; font-weight: 800; text-transform: uppercase; margin-bottom: 8px; display: flex; align-items: center; gap: 10px; }
-    .section-title::before { content: ""; width: 8px; height: 24px; background: var(--crimson-bright); border-radius: 2px; }
-    .section-subtitle { color: var(--text-muted); margin-bottom: 24px; font-size: 0.92rem; }
+    .layout-view { display: none; padding-bottom: 80px; }
+    .layout-view.active { display: block; }
 
-    /* Персонаж дня и бинго */
-    .daily-box {
+    .sec-head { font-size: 1.25rem; font-weight: 800; text-transform: uppercase; margin: 34px 0 14px; display: flex; align-items: center; gap: 10px; }
+    .sec-head::before { content: ""; width: 7px; height: 20px; background: var(--crimson-bright); border-radius: 2px; }
+
+    .char-filters { display: flex; flex-wrap: wrap; gap: 8px; margin-bottom: 16px; }
+    .cf-btn {
+      background: #1a0d12; border: 1px solid var(--border-color); color: var(--text-main);
+      padding: 6px 14px; border-radius: 999px; font-size: 0.78rem; font-weight: 700; cursor: pointer; transition: 0.2s;
+    }
+    .cf-btn.active, .cf-btn:hover { background: var(--crimson); border-color: var(--crimson-bright); }
+
+    .chars-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(185px, 1fr)); gap: 14px; margin-bottom: 24px; }
+    .char-card {
       background: var(--bg-card); border: 1px solid var(--border-color); border-radius: 12px;
-      padding: 22px; margin-bottom: 32px; display: flex; flex-wrap: wrap;
-      align-items: center; justify-content: space-between; gap: 20px;
+      padding: 12px; text-align: center; transition: 0.2s;
     }
-    .daily-info { display: flex; align-items: center; gap: 16px; flex: 1; min-width: 250px; }
-    .daily-avatar { width: 80px; height: 80px; border-radius: 10px; object-fit: cover; border: 2px solid var(--crimson-bright); }
+    .char-card:hover { border-color: var(--crimson-bright); transform: translateY(-3px); }
+    .char-card img { width: 84px; height: 84px; border-radius: 50%; object-fit: cover; border: 2px solid var(--crimson); margin-bottom: 8px; background: #260b14; }
+    .char-role { font-size: 0.68rem; font-weight: 800; color: var(--crimson-bright); text-transform: uppercase; display: block; }
+    .char-card h4 { font-size: 0.94rem; margin: 2px 0 4px; }
+    .char-card p { font-size: 0.78rem; color: var(--text-muted); line-height: 1.35; }
 
-    .bingo-grid { display: flex; flex-wrap: wrap; gap: 20px; justify-content: center; }
-    .bingo-card {
-      background: var(--bg-card); border: 1px solid var(--border-color); border-radius: 10px;
-      padding: 16px; text-align: center; max-width: 320px; width: 100%;
-    }
-    .bingo-card img {
-      width: 100%; height: auto; max-height: 340px; object-fit: contain;
-      border-radius: 6px; margin-bottom: 12px; background: #0d080a;
-    }
-    .bingo-card h4 { font-size: 0.95rem; margin-bottom: 10px; }
+    .bingo-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(260px, 1fr)); gap: 16px; margin-bottom: 24px; }
+    .bingo-card { background: var(--bg-card); border: 1px solid var(--border-color); border-radius: 12px; padding: 18px; }
+    .bingo-card h4 { margin-bottom: 6px; }
+    .bingo-card p { font-size: 0.84rem; color: var(--text-muted); margin-bottom: 12px; }
 
-    /* Раскрывающиеся статьи и интервью (аккордеон) */
-    .accordion-list { display: flex; flex-direction: column; gap: 14px; padding-bottom: 70px; }
-    .acc-item {
-      background: var(--bg-card); border: 1px solid var(--border-color);
-      border-radius: 12px; overflow: hidden; transition: 0.25s;
+    .acc-item { background: var(--bg-card); border: 1px solid var(--border-color); border-radius: 10px; margin-bottom: 10px; overflow: hidden; }
+    .acc-head { padding: 14px 18px; font-weight: 700; cursor: pointer; display: flex; justify-content: space-between; align-items: center; }
+    .acc-head:hover { background: #1d0e13; }
+    .acc-body { display: none; padding: 12px 18px 16px; font-size: 0.88rem; color: var(--text-muted); border-top: 1px solid rgba(255,255,255,0.06); }
+    .acc-item.open .acc-body { display: block; }
+
+    @media (max-width: 820px) { .grid-2col { grid-template-columns: 1fr !important; } }
+    /* Вертикальная карусель персонажей для Стиля 12 */
+    .v-char-showcase {
+      display: grid;
+      grid-template-columns: 230px 1fr;
+      gap: 24px;
+      align-items: stretch;
+      margin-bottom: 22px;
     }
-    .acc-item.open { border-color: var(--crimson-bright); }
-    .acc-header {
-      width: 100%; background: transparent; border: none; color: var(--text-main);
-      padding: 20px 24px; text-align: left; cursor: pointer;
-      display: flex; justify-content: space-between; align-items: center; gap: 16px;
+    .v-char-list {
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+    }
+    .v-char-btn {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+      background: var(--bg-card);
+      border: 1px solid var(--border-color);
+      border-radius: 12px;
+      padding: 8px 12px;
+      cursor: pointer;
+      text-align: left;
+      color: var(--text-main);
       font-family: inherit;
+      transition: 0.2s;
     }
-    .acc-header:hover { background: rgba(158, 22, 46, 0.12); }
-    .acc-header-left span {
-      display: block; font-size: 0.74rem; font-weight: 700;
-      color: var(--crimson-bright); text-transform: uppercase; margin-bottom: 4px;
+    .v-char-btn:hover { border-color: var(--crimson-bright); transform: translateX(4px); }
+    .v-char-btn.active {
+      background: #240c13;
+      border-color: var(--crimson-bright);
+      box-shadow: 0 4px 16px rgba(217, 30, 62, 0.25);
+      transform: translateX(4px);
     }
-    .acc-header-left h3 { font-size: 1.12rem; font-weight: 700; }
-    .acc-icon { font-size: 1.3rem; font-weight: 800; color: var(--crimson-bright); transition: transform 0.3s ease; }
-    .acc-item.open .acc-icon { transform: rotate(45deg); }
+    .v-char-btn img {
+      width: 48px;
+      height: 48px;
+      border-radius: 10px;
+      object-fit: cover;
+      object-position: center 20%;
+      border: 1px solid var(--crimson);
+      background: #260b14;
+      flex-shrink: 0;
+    }
+    .v-char-btn strong { display: block; font-size: 0.86rem; line-height: 1.2; }
+    .v-char-btn span { font-size: 0.68rem; color: var(--crimson-bright); font-weight: 800; text-transform: uppercase; }
 
-    .acc-content {
-      display: none; padding: 0 24px 24px; border-top: 1px solid rgba(255, 255, 255, 0.06);
-      color: var(--text-main); font-size: 0.94rem;
+    .v-char-main {
+      background: var(--bg-card);
+      border: 1px solid var(--border-color);
+      border-top: 4px solid var(--crimson-bright);
+      border-radius: 16px;
+      padding: 26px;
+      display: grid;
+      grid-template-columns: 220px 1fr;
+      gap: 26px;
+      align-items: center;
     }
-    .acc-item.open .acc-content { display: block; padding-top: 18px; }
-    .acc-content p { margin-bottom: 12px; }
+    .v-char-main img {
+      width: 100%;
+      aspect-ratio: 1 / 1;
+      border-radius: 14px;
+      object-fit: cover;
+      object-position: center 20%;
+      border: 2px solid var(--crimson);
+      background: #260b14;
+    }
+    .v-char-main h3 { font-size: 1.7rem; font-weight: 900; margin: 4px 0 12px; }
+    .v-char-main p { font-size: 0.92rem; color: #e2d8db; line-height: 1.65; margin-bottom: 18px; }
 
-    @media (max-width: 780px) { .title-hero { grid-template-columns: 1fr; } .title-poster { max-width: 280px; margin: 0 auto; } }
+    @media (max-width: 820px) {
+      .v-char-showcase { grid-template-columns: 1fr; }
+      .v-char-list { flex-direction: row; overflow-x: auto; padding-bottom: 6px; }
+      .v-char-btn { min-width: 170px; }
+      .v-char-main { grid-template-columns: 1fr; text-align: center; }
+      .v-char-main img { max-width: 200px; margin: 0 auto; }
+    }
   </style>
 </head>
 <body>
 
-  <header>
-    <div class="container nav-inner">
-      <a href="index.html" class="logo">REWKA <span>//</span> РЭВКА</a>
-      <div class="nav-right">
-        <a href="titles.html" class="btn-back">Все тайтлы</a>
-        <a href="index.html" class="btn-back">На главную</a>
+  <div class="demo-bar">
+    <button type="button" class="mode-btn active" onclick="switchStyle(1, this)">1. Кино-постер</button>
+    <button type="button" class="mode-btn" onclick="switchStyle(2, this)">2. Журнал</button>
+    <button type="button" class="mode-btn" onclick="switchStyle(3, this)">3. Манга-панели</button>
+    <button type="button" class="mode-btn" onclick="switchStyle(4, this)">4. Витрина</button>
+    <button type="button" class="mode-btn" onclick="switchStyle(5, this)">5. Досье</button>
+    <button type="button" class="mode-btn" onclick="switchStyle(6, this)">6. Сплит 50/50</button>
+    <button type="button" class="mode-btn" onclick="switchStyle(7, this)">7. Артбук</button>
+    <button type="button" class="mode-btn" onclick="switchStyle(8, this)">8. Гранж</button>
+    <button type="button" class="mode-btn new-tag" onclick="switchStyle(9, this)">9. Эффект шторки ★</button>
+    <button type="button" class="mode-btn new-tag" onclick="switchStyle(10, this)">10. Планшет ★</button>
+    <button type="button" class="mode-btn new-tag" onclick="switchStyle(11, this)">11. Зигзаг + трекер ★</button>
+    <button type="button" class="mode-btn new-tag" onclick="switchStyle(12, this)">12. Слайды ★</button>
+  </div>
+  <!-- 1. Кино-постер -->
+  <div id="style-1" class="layout-view active">
+    <div style="position:relative; padding:65px 0 45px; overflow:hidden; border-bottom:1px solid var(--border-color);">
+      <div style="position:absolute; inset:0; background:url('images/banner.png') center/cover no-repeat, url('images/banner.jpg') center/cover no-repeat; filter:blur(7px) brightness(0.32); transform:scale(1.06);"></div>
+      <div style="position:absolute; inset:0; background:linear-gradient(180deg, rgba(9,6,7,0.2) 0%, var(--bg-dark) 100%);"></div>
+      <div class="container grid-2col" style="position:relative; z-index:2; display:grid; grid-template-columns:260px 1fr; gap:34px; align-items:end;">
+        <img src="images/tougen.png" onerror="this.src='images/tougen.jpg'" style="width:100%; border-radius:14px; border:2px solid var(--crimson-bright);" alt="">
+        <div>
+          <span class="tag">Стиль 1 // Кинотеатральный постер</span>
+          <h1 style="font-size:2.4rem; margin-bottom:12px;">Тёмный демон (Tougen Anki)</h1>
+          <div style="display:flex; gap:8px; flex-wrap:wrap; margin-bottom:14px;">
+            <span class="pill">Урусибара Юра</span><span class="pill">Среда, 18:40 МСК</span><span class="pill">Онгоинг</span>
+          </div>
+          <p style="color:#e0d6d9; margin-bottom:20px;">Главный герой Ичиносе Шики узнаёт, что в нём течёт кровь Они, а за ним охотится «Организация Момотаро». История нового поколения тёмных героев!</p>
+          <div style="display:flex; gap:10px; flex-wrap:wrap;">
+            <a href="https://mangalib.me" target="_blank" class="btn">Читать на MangaLib</a>
+            <a href="https://t.me" target="_blank" class="btn btn-outline">ТГК @tougen_anki_ru</a>
+          </div>
+        </div>
       </div>
     </div>
-  </header>
-
-  <div class="container">
-    <!-- Шапка тайтла -->
-    <div class="title-hero">
-      <img class="title-poster" src="images/tougen.jpg" onerror="this.src='https://placehold.co'" alt="Обложка тайтла">
-      <div class="title-info">
-        <span class="tag">Онгоинг // Команда перевода «Рэвка»</span>
-        <h1>Название тайтла</h1>
-        <div class="meta-pills">
-          <span class="pill">Автор: Имя автора</span>
-          <span class="pill">Год: 2025</span>
-          <span class="pill">Жанры: Боевик, Фэнтези</span>
-        </div>
-        <p class="title-synopsis">
-          Здесь размещается полное описание сюжета этого тайтла. Когда будешь копировать этот шаблон под конкретную мангу, просто замени обложку, название, жанры и текст описания.
-        </p>
-        <div class="hero-buttons">
-          <a href="https://mangalib.me" target="_blank" class="btn">Читать на MangaLib</a>
-          <a href="https://t.me" target="_blank" class="btn btn-outline">ТГК команды</a>
-          <a href="schedule.html" class="btn btn-outline">Расписание глав</a>
-        </div>
-      </div>
-    </div>
-
-    <!-- Интерактивы и бинго тайтла -->
-    <section id="interactives">
-      <h2 class="section-title">Интерактивы и бинго</h2>
-      <p class="section-subtitle">Вытяни персонажа дня или скачай шаблон для нашего Telegram-канала</p>
-
-      <div class="daily-box">
-        <div class="daily-info">
-          <img id="daily-img" class="daily-avatar" src="https://placehold.co?" alt="Персонаж дня">
-          <div>
-            <span class="tag" id="daily-faction">Нажми кнопку справа</span>
-            <h3 id="daily-name">Ваш персонаж дня</h3>
-            <p id="daily-desc" style="color:var(--text-muted); font-size:0.88rem;">Узнай, кто из героев этого тайтла выпадает тебе сегодня.</p>
-          </div>
-        </div>
-        <button type="button" class="btn" onclick="pickDaily()">Вытянуть персонажа</button>
-      </div>
-
-      <div class="bingo-grid">
-        <div class="bingo-card">
-          <img src="images/bingo_oni.png" onerror="this.src='https://placehold.co'" alt="Шаблон 1">
-          <h4>Шаблон / Бинго #1</h4>
-          <button type="button" class="btn btn-outline" onclick="downloadImg('images/bingo_oni.png', 'bingo_1.png')">Скачать картинку</button>
-        </div>
-
-        <div class="bingo-card">
-          <img src="images/bingo_momo.png" onerror="this.src='https://placehold.co'" alt="Шаблон 2">
-          <h4>Шаблон / Бинго #2</h4>
-          <button type="button" class="btn btn-outline" onclick="downloadImg('images/bingo_momo.png', 'bingo_2.png')">Скачать картинку</button>
-        </div>
-      </div>
-    </section>
-
-    <!-- Раскрывающиеся статьи и интервью -->
-    <section id="articles">
-      <h2 class="section-title">Статьи, разборы и интервью</h2>
-      <p class="section-subtitle">Нажми на любой заголовок ниже, чтобы раскрыть текст</p>
-
-      <div class="accordion-list">
-        <!-- Статья 1 -->
-        <div class="acc-item">
-          <button type="button" class="acc-header" onclick="toggleAccordion(this)">
-            <div class="acc-header-left">
-              <span>Статья // Разбор</span>
-              <h3>Заголовок первой статьи (например: Персонажи как боги)</h3>
-            </div>
-            <div class="acc-icon">+</div>
-          </button>
-          <div class="acc-content">
-            <p>Сюда вставляется полный текст статьи. Можно писать сколько угодно абзацев, добавлять жирный текст через тег <strong>&lt;strong&gt;...&lt;/strong&gt;</strong> и картинки.</p>
-            <p>Второй абзац рассуждений команды «Рэвка».</p>
-          </div>
-        </div>
-
-        <!-- Статья 2 -->
-        <div class="acc-item">
-          <button type="button" class="acc-header" onclick="toggleAccordion(this)">
-            <div class="acc-header-left">
-              <span>Сюжет // Хронология</span>
-              <h3>Пересказ сюжетных арок</h3>
-            </div>
-            <div class="acc-icon">+</div>
-          </button>
-          <div class="acc-content">
-            <p><strong>Арка 1:</strong> Краткий или подробный пересказ событий с ключевыми главами.</p>
-            <p><strong>Арка 2:</strong> Продолжение сюжета и появление новых персонажей.</p>
-          </div>
-        </div>
-
-        <!-- Статья 3 -->
-        <div class="acc-item">
-          <button type="button" class="acc-header" onclick="toggleAccordion(this)">
-            <div class="acc-header-left">
-              <span>Перевод // Автор</span>
-              <h3>Интервью с автором манги</h3>
-            </div>
-            <div class="acc-icon">+</div>
-          </button>
-          <div class="acc-content">
-            <p>Перевод интервью и комментариев автора от команды «Рэвка».</p>
-          </div>
-        </div>
-      </div>
-    </section>
+    <div class="container" data-full-content></div>
   </div>
 
+  <!-- 2. Журнал -->
+  <div id="style-2" class="layout-view">
+    <div class="container grid-2col" style="display:grid; grid-template-columns:280px 1fr; gap:30px; padding-top:45px; align-items:start;">
+      <aside style="position:sticky; top:80px; background:var(--bg-card); border:1px solid var(--border-color); border-radius:14px; padding:20px; text-align:center;">
+        <img src="images/tougen.png" onerror="this.src='images/tougen.jpg'" style="width:100%; border-radius:10px; margin-bottom:14px;" alt="">
+        <span class="tag">Стиль 2 // Журнал</span>
+        <h3 style="margin-bottom:6px;">Тёмный демон</h3>
+        <p style="font-size:0.8rem; color:var(--text-muted); margin-bottom:14px;">Среда, 18:40 МСК</p>
+        <a href="https://mangalib.me" target="_blank" class="btn" style="width:100%; margin-bottom:8px;">Читать на MangaLib</a>
+        <a href="https://t.me" target="_blank" class="btn btn-outline" style="width:100%;">ТГК тайтла</a>
+      </aside>
+      <div>
+        <div style="background:var(--bg-card); border:1px solid var(--border-color); border-radius:14px; padding:22px; margin-bottom:10px;">
+          <img src="images/banner.png" onerror="this.src='images/banner.jpg'" style="width:100%; height:190px; object-fit:cover; border-radius:10px; margin-bottom:14px;" alt="">
+          <h2 style="margin-bottom:8px;">Противостояние Они и Момотаро</h2>
+          <p style="color:var(--text-muted);">Главный герой Ичиносе Шики узнаёт, что в нём течёт кровь Они, а за ним охотится «Организация Момотаро».</p>
+        </div>
+        <div data-full-content></div>
+      </div>
+    </div>
+  </div>
+
+  <!-- 3. Манга-панели -->
+  <div id="style-3" class="layout-view">
+    <div class="container" style="padding-top:45px;">
+      <div class="grid-2col" style="background:#e8e0e2; color:#140b0e; padding:30px; clip-path:polygon(0 0, 100% 0, 98% 100%, 2% 100%); display:grid; grid-template-columns:240px 1fr; gap:28px; align-items:center; margin-bottom:24px; border-left:8px solid var(--crimson-bright);">
+        <img src="images/tougen.png" onerror="this.src='images/tougen.jpg'" style="width:100%; border:3px solid #140b0e; box-shadow:7px 7px 0 var(--crimson);" alt="">
+        <div>
+          <span style="background:#9e162e; color:#fff; padding:4px 12px; font-size:0.74rem; font-weight:800;">Стиль 3 // Манга-панели</span>
+          <h1 style="font-size:2.2rem; font-weight:900; margin:10px 0;">ТЁМНЫЙ ДЕМОН</h1>
+          <p style="color:#2b1f23; font-weight:600; margin-bottom:18px;">Главный герой Ичиносе Шики узнаёт, что в нём течёт кровь Они, а за ним охотится «Организация Момотаро».</p>
+          <a href="https://mangalib.me" target="_blank" class="btn">Читать на MangaLib</a>
+        </div>
+      </div>
+      <div data-full-content></div>
+    </div>
+  </div>
+  <!-- 4. Витрина -->
+  <div id="style-4" class="layout-view">
+    <div style="padding:50px 20px; background:radial-gradient(circle at center, rgba(158, 22, 46, 0.25) 0%, transparent 65%);">
+      <div style="max-width:680px; margin:0 auto 30px; background:rgba(20, 11, 14, 0.9); border:1px solid rgba(217, 30, 62, 0.45); border-radius:20px; padding:36px; text-align:center;">
+        <img src="images/tougen.png" onerror="this.src='images/tougen.jpg'" style="width:200px; border-radius:12px; margin:0 auto 18px; display:block; box-shadow:0 0 30px rgba(217, 30, 62, 0.45);" alt="">
+        <span class="tag">Стиль 4 // Минималистичная витрина</span>
+        <h1 style="font-size:2rem; margin-bottom:10px;">Тёмный демон</h1>
+        <p style="color:var(--text-muted); margin-bottom:22px;">Главный герой Ичиносе Шики узнаёт, что в нём течёт кровь Они, а за ним охотится «Организация Момотаро».</p>
+        <a href="https://mangalib.me" target="_blank" class="btn">Читать на MangaLib</a>
+      </div>
+      <div class="container" data-full-content></div>
+    </div>
+  </div>
+
+  <!-- 5. Досье -->
+  <div id="style-5" class="layout-view">
+    <div class="container" style="padding-top:45px;">
+      <div style="background:#141012; border:1px solid #4a3b40; border-top:6px solid var(--crimson-bright); border-radius:8px; padding:30px; position:relative;">
+        <div style="position:absolute; top:22px; right:26px; border:2px solid var(--crimson-bright); color:var(--crimson-bright); padding:4px 12px; font-weight:800; font-size:0.76rem; transform:rotate(4deg);">ДЕЛО №01 // ОНГОИНГ</div>
+        <div class="grid-2col" style="display:grid; grid-template-columns:220px 1fr; gap:26px; align-items:start;">
+          <img src="images/tougen.png" onerror="this.src='images/tougen.jpg'" style="width:100%; border-radius:6px;" alt="">
+          <div>
+            <span class="tag">Стиль 5 // Секретное досье</span>
+            <h1 style="font-size:2rem; margin-bottom:10px;">Тёмный демон</h1>
+            <p style="color:var(--text-muted); margin-bottom:18px;">Архивная папка Организации Момотаро: автор Урусибара Юра, релиз каждую среду в 18:40 МСК.</p>
+            <a href="https://mangalib.me" target="_blank" class="btn">Читать на MangaLib</a>
+          </div>
+        </div>
+        <div data-full-content></div>
+      </div>
+    </div>
+  </div>
+
+  <!-- 6. Сплит 50/50 -->
+  <div id="style-6" class="layout-view">
+    <div class="grid-2col" style="display:grid; grid-template-columns:1fr 1fr; min-height:74vh; border-bottom:1px solid var(--border-color);">
+      <div style="background:url('images/banner.png') center/cover no-repeat, url('images/tougen.jpg') center/cover no-repeat; min-height:360px; position:relative;">
+        <div style="position:absolute; inset:0; background:linear-gradient(90deg, transparent 60%, var(--bg-dark) 100%);"></div>
+      </div>
+      <div style="display:flex; flex-direction:column; justify-content:center; padding:45px;">
+        <span class="tag">Стиль 6 // Сплит-экран 50/50</span>
+        <h1 style="font-size:2.6rem; margin-bottom:14px;">Тёмный демон</h1>
+        <p style="color:var(--text-muted); margin-bottom:24px;">Половина экрана — сочный полноразмерный арт, вторая половина — текст и кнопки.</p>
+        <div><a href="https://mangalib.me" target="_blank" class="btn">Читать на MangaLib</a></div>
+      </div>
+    </div>
+    <div class="container" data-full-content></div>
+  </div>
+
+  <!-- 7. Артбук -->
+  <div id="style-7" class="layout-view">
+    <div style="position:relative; padding:60px 0 30px; overflow:hidden;">
+      <div style="position:absolute; top:15px; left:50%; transform:translateX(-50%); font-size:11vw; font-weight:900; color:rgba(217, 30, 62, 0.08); white-space:nowrap; pointer-events:none;">TOUGEN ANKI</div>
+      <div class="container grid-2col" style="position:relative; z-index:2; display:grid; grid-template-columns:1fr 260px; gap:40px; align-items:center;">
+        <div>
+          <span class="tag">Стиль 7 // Гигантская типографика</span>
+          <h1 style="font-size:3rem; font-weight:900; margin-bottom:16px;">ТЁМНЫЙ ДЕМОН</h1>
+          <p style="color:var(--text-muted); margin-bottom:24px;">Огромное фоновое слово за спиной и слегка наклонённый постер тома справа.</p>
+          <a href="https://mangalib.me" target="_blank" class="btn">Читать на MangaLib</a>
+        </div>
+        <img src="images/tougen.png" onerror="this.src='images/tougen.jpg'" style="width:100%; border-radius:14px; transform:rotate(2deg); border:2px solid var(--crimson-bright);" alt="">
+      </div>
+    </div>
+    <div class="container" data-full-content></div>
+  </div>
+  <!-- 8. Гранж -->
+  <div id="style-8" class="layout-view">
+    <div class="container" style="padding-top:45px;">
+      <div class="grid-2col" style="background:#12070a; border-left:10px solid var(--crimson-bright); border:1px solid #3d121d; padding:32px; display:grid; grid-template-columns:240px 1fr; gap:30px; align-items:center;">
+        <img src="images/tougen.png" onerror="this.src='images/tougen.jpg'" style="width:100%; clip-path:polygon(0 0, 100% 3%, 97% 100%, 3% 97%);" alt="">
+        <div>
+          <span style="background:var(--crimson-bright); color:#fff; font-weight:900; padding:4px 12px; display:inline-block; transform:skewX(-12deg); font-size:0.78rem; margin-bottom:10px;">Стиль 8 // Кровавая печать</span>
+          <h1 style="font-size:2.4rem; font-weight:900; margin-bottom:12px;">ТЁМНЫЙ ДЕМОН</h1>
+          <p style="color:var(--text-muted); margin-bottom:22px;">Резкие скошенные углы постера и агрессивный контраст для боевого фэнтези.</p>
+          <a href="https://mangalib.me" target="_blank" class="btn">Читать на MangaLib</a>
+        </div>
+      </div>
+      <div data-full-content></div>
+    </div>
+  </div>
+
+  <!-- 9. Эффект шторки -->
+  <div id="style-9" class="layout-view" style="padding-bottom:0;">
+    <div style="position:sticky; top:52px; height:72vh; z-index:1; display:flex; align-items:center; overflow:hidden;">
+      <div style="position:absolute; inset:0; background:url('images/banner.png') center/cover no-repeat, url('images/banner.jpg') center/cover no-repeat; filter:brightness(0.42);"></div>
+      <div style="position:absolute; inset:0; background:linear-gradient(90deg, rgba(9,6,7,0.92) 0%, rgba(9,6,7,0.4) 100%);"></div>
+      <div class="container grid-2col" style="position:relative; z-index:2; display:grid; grid-template-columns:230px 1fr; gap:32px; align-items:center;">
+        <img src="images/tougen.png" onerror="this.src='images/tougen.jpg'" style="width:100%; border-radius:12px; border:2px solid var(--crimson-bright); box-shadow:0 15px 40px #000;" alt="">
+        <div>
+          <span class="tag">Стиль 9 // Покрути страницу вниз ↓</span>
+          <h1 style="font-size:2.6rem; line-height:1.12; margin-bottom:12px;">Тёмный демон</h1>
+          <p style="color:#e6dcdf; max-width:540px; margin-bottom:20px;">Верхний экран остаётся на месте, а нижняя панель со всеми персонажами, бинго и статьями наезжает поверх него как театральная шторка.</p>
+          <a href="https://mangalib.me" target="_blank" class="btn">Читать на MangaLib</a>
+        </div>
+      </div>
+    </div>
+    <div style="position:relative; z-index:5; background:var(--bg-dark); border-top:2px solid var(--crimson-bright); border-radius:24px 24px 0 0; padding:30px 0 90px; box-shadow:0 -20px 50px rgba(0,0,0,0.95);">
+      <div class="container" data-full-content></div>
+    </div>
+  </div>
+  <!-- 10. Интерактивный планшет (без скролла) -->
+  <div id="style-10" class="layout-view" style="padding-bottom:30px;">
+    <div class="container" style="padding-top:32px;">
+      <div class="grid-2col" style="display:grid; grid-template-columns:270px 1fr; gap:26px; background:var(--bg-card); border:1px solid var(--crimson); border-radius:18px; padding:26px; min-height:76vh;">
+        <div style="display:flex; flex-direction:column; justify-content:space-between; border-right:1px solid rgba(255,255,255,0.08); padding-right:20px;">
+          <div>
+            <img src="images/tougen.png" onerror="this.src='images/tougen.jpg'" style="width:100%; border-radius:10px; margin-bottom:14px; border:1px solid var(--crimson-bright);" alt="">
+            <span class="tag">Стиль 10 // Без скролла</span>
+            <h2 style="font-size:1.4rem; margin-bottom:6px;">Тёмный демон</h2>
+            <p style="font-size:0.82rem; color:var(--text-muted);">Среда, 18:40 МСК · Онгоинг</p>
+          </div>
+          <div style="margin-top:16px; display:flex; flex-direction:column; gap:8px;">
+            <a href="https://mangalib.me" target="_blank" class="btn" style="text-align:center;">Читать на MangaLib</a>
+            <a href="https://t.me" target="_blank" class="btn btn-outline" style="text-align:center;">ТГК тайтла</a>
+          </div>
+        </div>
+
+        <div>
+          <div style="display:flex; flex-wrap:wrap; gap:8px; border-bottom:1px solid rgba(255,255,255,0.1); padding-bottom:14px; margin-bottom:18px;">
+            <button type="button" class="mode-btn tab10 active" onclick="switchTab10('plot', this)">Сюжет</button>
+            <button type="button" class="mode-btn tab10" onclick="switchTab10('chars', this)">Персонажи (Они/Момо/Люди)</button>
+            <button type="button" class="mode-btn tab10" onclick="switchTab10('bingo', this)">Бинго</button>
+            <button type="button" class="mode-btn tab10" onclick="switchTab10('articles', this)">Статьи</button>
+          </div>
+
+          <div id="tab10-plot" class="tab10-pane">
+            <h3 style="font-size:1.35rem; margin-bottom:10px;">О чём манга «Тёмный демон»?</h3>
+            <p style="color:var(--text-muted); margin-bottom:16px;">Главный герой Ичиносе Шики узнаёт, что в нём течёт кровь Они, а за ним охотится «Организация Момотаро». В этом формате вся страница умещается в один экран без длинной прокрутки вниз.</p>
+            <img src="images/banner.png" onerror="this.src='images/banner.jpg'" style="width:100%; height:190px; object-fit:cover; border-radius:10px;" alt="">
+          </div>
+          <div id="tab10-chars" class="tab10-pane" style="display:none;" data-chars-only></div>
+          <div id="tab10-bingo" class="tab10-pane" style="display:none;" data-bingo-only></div>
+          <div id="tab10-articles" class="tab10-pane" style="display:none;" data-articles-only></div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- 11. Зигзаг + трекер -->
+  <div id="style-11" class="layout-view">
+    <div class="container" style="padding-top:45px;">
+      <div style="display:flex; justify-content:center; gap:10px; flex-wrap:wrap; margin-bottom:32px; background:#1a0d12; padding:10px; border-radius:12px; border:1px solid var(--border-color);">
+        <span style="font-size:0.78rem; font-weight:800; color:var(--crimson-bright); align-self:center; margin-right:6px;">НАВИГАТОР:</span>
+        <a href="#z1" class="pill">01. О тайтле</a>
+        <a href="#z2" class="pill">02. Персонажи</a>
+        <a href="#z3" class="pill">03. Бинго и статьи</a>
+      </div>
+
+      <div id="z1" class="grid-2col" style="display:grid; grid-template-columns:1fr 250px; gap:36px; align-items:center; margin-bottom:40px;">
+        <div>
+          <span class="tag">Стиль 11 // Шахматный зигзаг</span>
+          <h1 style="font-size:2.4rem; margin-bottom:12px;">Тёмный демон</h1>
+          <p style="color:var(--text-muted); margin-bottom:20px;">Блоки чередуются слева направо, а сверху закреплён быстрый навигатор по разделам страницы.</p>
+          <a href="https://mangalib.me" target="_blank" class="btn">Читать на MangaLib</a>
+        </div>
+        <img src="images/tougen.png" onerror="this.src='images/tougen.jpg'" style="width:100%; border-radius:14px; border:2px solid var(--crimson);" alt="">
+      </div>
+
+      <div id="z2" data-chars-only></div>
+      <div id="z3" data-bingo-articles-only></div>
+    </div>
+  </div>
+
+  <!-- 12. Поэкранные слайды -->
+  <div id="style-12" class="layout-view" style="padding-bottom:0;">
+    <div style="position:fixed; right:18px; top:50%; transform:translateY(-50%); z-index:250; display:flex; flex-direction:column; gap:12px; background:rgba(20,11,14,0.85); padding:10px 8px; border-radius:999px; border:1px solid var(--crimson);">
+      <button type="button" onclick="scrollToSlide('sl-1')" title="Экран 1: Обложка" style="width:12px; height:12px; border-radius:50%; background:var(--crimson-bright); border:none; cursor:pointer;"></button>
+      <button type="button" onclick="scrollToSlide('sl-2')" title="Экран 2: Персонажи" style="width:12px; height:12px; border-radius:50%; background:#fff; border:none; cursor:pointer;"></button>
+      <button type="button" onclick="scrollToSlide('sl-3')" title="Экран 3: Бинго и статьи" style="width:12px; height:12px; border-radius:50%; background:#fff; border:none; cursor:pointer;"></button>
+    </div>
+
+    <div id="sl-1" style="min-height:86vh; display:flex; align-items:center; border-bottom:1px solid var(--border-color); background:radial-gradient(circle at 80% 30%, rgba(158,22,46,0.25), transparent 50%);">
+      <div class="container grid-2col" style="display:grid; grid-template-columns:250px 1fr; gap:36px; align-items:center;">
+        <img src="images/tougen.png" onerror="this.src='images/tougen.jpg'" style="width:100%; border-radius:14px; border:2px solid var(--crimson-bright);" alt="">
+        <div>
+          <span class="tag">Стиль 12 // Экран 1 из 3 (Жми точки справа →)</span>
+          <h1 style="font-size:2.6rem; margin-bottom:12px;">Тёмный демон</h1>
+          <p style="color:var(--text-muted); margin-bottom:22px;">Пошаговое переключение полных экранов по точкам сбоку или кнопкам перехода.</p>
+          <button type="button" class="btn" onclick="scrollToSlide('sl-2')">К персонажам ↓</button>
+        </div>
+      </div>
+    </div>
+
+        <div id="sl-2" style="min-height:86vh; display:flex; align-items:center; border-bottom:1px solid var(--border-color); background:#0d080a; padding:40px 0;">
+      <div class="container">
+        <div style="display:flex; justify-content:space-between; align-items:center; flex-wrap:wrap; gap:10px; margin-bottom:16px;">
+          <h3 class="sec-head" style="margin:0;">Ключевые персонажи</h3>
+          <a href="tougen-characters.html" class="btn btn-outline" style="font-size:0.8rem;">Посмотреть всех персонажей (93) →</a>
+        </div>
+
+        <div class="v-char-showcase" id="slide12CharBox"></div>
+
+        <button type="button" class="btn" onclick="scrollToSlide('sl-3')">К бинго и статьям ↓</button>
+      </div>
+    </div>
+
+    <div id="sl-3" style="min-height:86vh; display:flex; align-items:center; padding:40px 0;">
+      <div class="container">
+        <div data-bingo-articles-only></div>
+        <button type="button" class="btn btn-outline" onclick="scrollToSlide('sl-1')">Наверх ↑</button>
+      </div>
+    </div>
+  </div>
   <script>
-    // Раскрытие и закрытие статей (аккордеон)
-    function toggleAccordion(btn) {
-      const item = btn.parentElement;
-      item.classList.toggle('open');
+
+       const charsBlockHtml = `
+      <h3 class="sec-head">Главные персонажи тайтла</h3>
+      <div class="chars-grid" style="grid-template-columns: repeat(auto-fit, minmax(170px, 1fr));">
+        <a href="tougen-characters.html#shiki" class="char-card">
+          <img src="images/oni_1.jpg" onerror="this.style.opacity='0.2'" alt="Сики Итиносэ">
+          <span class="char-role">Они</span>
+          <h4>Сики Итиносэ</h4>
+          <p>Главный герой, унаследовавший кровь Огненного Кишина.</p>
+        </a>
+        <a href="tougen-characters.html#mudano" class="char-card">
+          <img src="images/oni_2.jpg" onerror="this.style.opacity='0.2'" alt="Найто Мудано">
+          <span class="char-role">Они</span>
+          <h4>Найто Мудано</h4>
+          <p>Преподаватель Академии Расэцу, мастер кровавого зонта.</p>
+        </a>
+        <a href="tougen-characters.html#jin" class="char-card">
+          <img src="images/oni_3.jpg" onerror="this.style.opacity='0.2'" alt="Дзин Когасаки">
+          <span class="char-role">Они</span>
+          <h4>Дзин Когасаки</h4>
+          <p>Одноклассник и главный соперник Сики с циркулярными пилами.</p>
+        </a>
+        <a href="tougen-characters.html#samidare" class="char-card">
+          <img src="images/momo_2.jpg" onerror="this.style.opacity='0.2'" alt="Самидарэ Момоя">
+          <span class="char-role">Момотаро</span>
+          <h4>Самидарэ Момоя</h4>
+          <p>Хладнокровный командир отряда Момотаро, личный враг Сики.</p>
+        </a>
+        <a href="tougen-characters.html#tsukuyomi" class="char-card">
+          <img src="images/momo_8.jpg" onerror="this.style.opacity='0.2'" alt="Цукуёми Момока">
+          <span class="char-role">Момотаро</span>
+          <h4>Цукуёми Момока</h4>
+          <p>Командир, полагающийся в бою на карты таро и расчёт.</p>
+        </a>
+      </div>
+
+      <a href="tougen-characters.html" style="display:flex; justify-content:space-between; align-items:center; flex-wrap:wrap; gap:12px; background:#1a0d12; border:1px solid #d91e3e; border-radius:12px; padding:16px 22px; margin-bottom:28px; transition:0.2s;">
+        <div>
+          <span style="display:block; font-size:0.72rem; font-weight:800; color:#d91e3e; text-transform:uppercase;">Полная энциклопедия героев</span>
+          <strong style="font-size:1rem; color:#f3ecee;">Посмотреть всех персонажей «Тёмного демона» (93 героя)</strong>
+        </div>
+        <span class="btn">Открыть список →</span>
+      </a>
+    `;
+
+
+    const bingoBlockHtml = `
+      <h3 class="sec-head">Бинго и карточки от «Рэвки»</h3>
+      <div class="bingo-grid">
+        <div class="bingo-card">
+          <h4>Бинго: Персонажи Они</h4>
+          <p>Отмечай любимых героев и делись заполненной карточкой в комментариях ТГК.</p>
+          <button type="button" class="btn" onclick="alert('В финальной странице здесь сразу скачается картинка!')">Скачать шаблон</button>
+        </div>
+        <div class="bingo-card">
+          <h4>Бинго: Организация Момотаро</h4>
+          <p>Вторая карточка для оценки капитанов и бойцов Момотаро.</p>
+          <button type="button" class="btn" onclick="alert('В финальной странице здесь сразу скачается картинка!')">Скачать шаблон</button>
+        </div>
+      </div>
+    `;
+
+    const articlesBlockHtml = `
+      <h3 class="sec-head">Статьи, разборы и интервью</h3>
+      <div class="acc-item" onclick="this.classList.toggle('open')">
+        <div class="acc-head"><span>1. Персонажи как мифологические боги</span><span>+</span></div>
+        <div class="acc-body">Подробный разбор отсылок к японской мифологии и символике имён персонажей от команды «Рэвка».</div>
+      </div>
+      <div class="acc-item" onclick="this.classList.toggle('open')">
+        <div class="acc-head"><span>2. Пересказ сюжетных арок и интервью с автором</span><span>+</span></div>
+        <div class="acc-body">Краткое содержание всех ключевых арок манги и перевод ответов Урусибары Юры на вопросы читателей.</div>
+      </div>
+    `;
+
+    document.querySelectorAll('[data-full-content]').forEach(el => {
+      el.innerHTML = charsBlockHtml + bingoBlockHtml + articlesBlockHtml;
+    });
+    document.querySelectorAll('[data-chars-only]').forEach(el => { el.innerHTML = charsBlockHtml; });
+    document.querySelectorAll('[data-bingo-only]').forEach(el => { el.innerHTML = bingoBlockHtml; });
+    document.querySelectorAll('[data-articles-only]').forEach(el => { el.innerHTML = articlesBlockHtml; });
+    document.querySelectorAll('[data-bingo-articles-only]').forEach(el => { el.innerHTML = bingoBlockHtml + articlesBlockHtml; });
+
+    function filterChars(btn, group) {
+      const parent = btn.closest('div').parentElement;
+      parent.querySelectorAll('.cf-btn').forEach(b => b.classList.remove('active'));
+      btn.classList.add('active');
+      parent.querySelectorAll('.char-card').forEach(card => {
+        card.style.display = (group === 'all' || card.dataset.group === group) ? 'block' : 'none';
+      });
     }
 
-    // Персонаж дня (замени список под нужный тайтл)
-    const chars = [
-      { name: "Персонаж #1", faction: "Фракция / Роль", desc: "Описание характера персонажа на сегодня.", img: "https://placehold.co" },
-      { name: "Персонаж #2", faction: "Фракция / Роль", desc: "Описание характера персонажа на сегодня.", img: "https://placehold.co" },
-      { name: "Персонаж #3", faction: "Фракция / Роль", desc: "Описание характера персонажа на сегодня.", img: "https://placehold.co" }
+    function switchStyle(num, btn) {
+      document.querySelectorAll('.mode-btn:not(.tab10)').forEach(b => b.classList.remove('active'));
+      btn.classList.add('active');
+      document.querySelectorAll('.layout-view').forEach(v => v.classList.remove('active'));
+      document.getElementById('style-' + num).classList.add('active');
+      window.scrollTo({ top: 0, behavior: 'smooth' });
+    }
+
+    function switchTab10(tabName, btn) {
+      document.querySelectorAll('.tab10').forEach(b => b.classList.remove('active'));
+      btn.classList.add('active');
+      document.querySelectorAll('.tab10-pane').forEach(p => p.style.display = 'none');
+      document.getElementById('tab10-' + tabName).style.display = 'block';
+    }
+
+    function scrollToSlide(id) {
+      const el = document.getElementById(id);
+      if (el) el.scrollIntoView({ behavior: 'smooth' });
+    }
+    const SLIDE12_CHARS = [
+      {
+        id: 'shiki',
+        role: 'Они // Главный герой',
+        name: 'Сики Итиносэ',
+        img: 'images/oni_1.jpg',
+        desc: 'Вспыльчивый и прямолинейный парень, унаследовавший силу Огненного Дитя Кишина. С помощью Затмения Крови создаёт мощное огнестрельное оружие.'
+      },
+      {
+        id: 'mudano',
+        role: 'Они // Наставник',
+        name: 'Найто Мудано',
+        img: 'images/oni_2.jpg',
+        desc: 'Хладнокровный преподаватель Академии Расэцу на роликовых коньках. Управляет кровавым зонтом и защищает учеников ценой собственного здоровья.'
+      },
+      {
+        id: 'jin',
+        role: 'Они // Академия Расэцу',
+        name: 'Дзин Когасаки',
+        img: 'images/oni_3.jpg',
+        desc: 'Одноклассник и главный соперник Сики в зубчатой маске. Сражается с помощью смертоносных циркулярных пил, созданных из собственной крови.'
+      },
+      {
+        id: 'samidare',
+        role: 'Момотаро // Командир',
+        name: 'Самидарэ Момоя',
+        img: 'images/momo_2.jpg',
+        desc: 'Безжалостный командир Организации Момотаро, лишивший Сики приёмного отца и ставший его главным личным врагом.'
+      },
+      {
+        id: 'tsukuyomi',
+        role: 'Момотаро // Командир',
+        name: 'Цукуёми Момока',
+        img: 'images/momo_8.jpg',
+        desc: 'Эксцентричный тактик Момотаро и герой официального спин-оффа, полагающийся в бою на предсказания карт таро и холодный расчёт.'
+      }
     ];
 
-    function pickDaily() {
-      const c = chars[Math.floor(Math.random() * chars.length)];
-      document.getElementById('daily-name').textContent = c.name;
-      document.getElementById('daily-faction').textContent = c.faction;
-      document.getElementById('daily-desc').textContent = c.desc;
-      document.getElementById('daily-img').src = c.img;
+    function renderSlide12Chars(activeIndex = 0) {
+      const box = document.getElementById('slide12CharBox');
+      if (!box) return;
+      const active = SLIDE12_CHARS[activeIndex];
+
+      const listHtml = SLIDE12_CHARS.map((c, idx) => `
+        <button type="button" class="v-char-btn ${idx === activeIndex ? 'active' : ''}" onclick="renderSlide12Chars(${idx})">
+          <img src="${c.img}" onerror="this.style.opacity='0.2'" alt="${c.name}">
+          <div>
+            <span>${c.role.split('//')[0].trim()}</span>
+            <strong>${c.name}</strong>
+          </div>
+        </button>
+      `).join('');
+
+      box.innerHTML = `
+        <div class="v-char-list">${listHtml}</div>
+        <div class="v-char-main">
+          <img src="${active.img}" onerror="this.style.opacity='0.2'" alt="${active.name}">
+          <div>
+            <span class="tag">${active.role}</span>
+            <h3>${active.name}</h3>
+            <p>${active.desc}</p>
+            <div style="display:flex; gap:10px; flex-wrap:wrap;">
+              <a href="tougen-characters.html#${active.id}" class="btn">Открыть полное досье →</a>
+              <a href="tougen-characters.html" class="btn btn-outline">Все 93 персонажа</a>
+            </div>
+          </div>
+        </div>
+      `;
     }
 
-    // Скачивание бинго
-    async function downloadImg(url, filename) {
-      try {
-        const res = await fetch(url);
-        const blob = await res.blob();
-        const a = document.createElement('a');
-        a.href = URL.createObjectURL(blob);
-        a.download = filename;
-        document.body.appendChild(a);
-        a.click();
-        document.body.removeChild(a);
-        URL.revokeObjectURL(a.href);
-      } catch (e) {
-        const a = document.createElement('a');
-        a.href = url;
-        a.download = filename;
-        a.click();
-      }
-    }
+    renderSlide12Chars(0);
   </script>
 </body>
 </html>
